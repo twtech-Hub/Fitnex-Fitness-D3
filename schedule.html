@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule | FITNEX Arena</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fitnex: {
+                            orange: '#FF5722',     
+                            orangeHover: '#E64A19',
+                            navy: '#0F172A',       
+                            slate: '#1E293B',      
+                            light: '#F8FAFC',      
+                            gray: '#94A3B8'        
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Montserrat"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 10px 30px -5px rgba(15, 23, 42, 0.08)',
+                        'neon': '0 0 20px rgba(255, 87, 34, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F8FAFC; color: #1E293B; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; text-transform: uppercase; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #FF5722; border-radius: 4px; }
+
+        /* Dynamic Shapes */
+        .slant-bottom { clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+        .slant-top { clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%); }
+        
+        /* Image Overlays */
+        .hero-overlay { background: linear-gradient(90deg, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0.4) 100%); }
+        
+        /* Fade Animations */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* Filter Active States */
+        .branch-btn.active { background-color: #0F172A; color: white; border-color: #0F172A; }
+        .day-btn { position: relative; transition: color 0.3s ease; }
+        .day-btn::after {
+            content: ''; position: absolute; bottom: -8px; left: 0; width: 100%; height: 3px;
+            background-color: #FF5722; transform: scaleX(0); transition: transform 0.3s ease; transform-origin: left;
+        }
+        .day-btn.active { color: #FF5722; font-weight: 800; }
+        .day-btn.active::after { transform: scaleX(1); }
+
+        /* List Animations */
+        .schedule-row { opacity: 0; transform: translateY(15px); transition: all 0.4s ease-out; }
+        .schedule-row.show { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="selection:bg-fitnex-orange selection:text-white">
+
+    <div id="preloader" class="fixed inset-0 z-[100] bg-fitnex-navy flex flex-col items-center justify-center transition-opacity duration-500">
+        <div class="relative w-20 h-20 flex items-center justify-center mb-4">
+            <div class="absolute inset-0 border-4 border-t-fitnex-orange border-fitnex-slate rounded-full animate-spin"></div>
+            <i class="fa-solid fa-bolt text-3xl text-fitnex-orange animate-pulse"></i>
+        </div>
+        <h2 class="text-3xl font-heading text-white tracking-wider">FITNEX <span class="text-fitnex-orange">ARENA</span></h2>
+        <p class="text-fitnex-gray text-sm mt-2 font-body font-medium uppercase tracking-widest">Syncing Timetable...</p>
+    </div>
+
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent py-4 border-b border-white/10 text-white">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-heading font-black tracking-tight flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-fitnex-orange"></i>
+                FITNEX<span class="text-fitnex-orange">.</span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 font-heading tracking-wide text-sm">
+                <li><a href="index.html" class="hover:text-fitnex-orange transition-colors">HOME</a></li>
+                <li><a href="about.html" class="hover:text-fitnex-orange transition-colors">ABOUT</a></li>
+                <li><a href="classes.html" class="hover:text-fitnex-orange transition-colors">CLASSES</a></li>
+                <li><a href="trainers.html" class="hover:text-fitnex-orange transition-colors">COACHES</a></li>
+                <li><a href="schedule.html" class="text-fitnex-orange">SCHEDULE</a></li>
+                <li><a href="memberships.html" class="hover:text-fitnex-orange transition-colors">PRICING</a></li>
+                <li><a href="tools.html" class="hover:text-fitnex-orange transition-colors">TOOLS</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block bg-fitnex-orange text-white font-heading px-6 py-2.5 text-sm font-bold rounded-full hover:bg-fitnex-orangeHover transition-all shadow-neon transform hover:-translate-y-1">
+                    JOIN THE ARENA
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-2xl hover:text-fitnex-orange transition">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-fitnex-navy border-b border-fitnex-slate flex-col items-center py-6 gap-4 font-heading text-lg shadow-2xl">
+            <a href="index.html" class="hover:text-fitnex-orange">HOME</a>
+            <a href="about.html" class="hover:text-fitnex-orange">ABOUT</a>
+            <a href="classes.html" class="hover:text-fitnex-orange">CLASSES</a>
+            <a href="trainers.html" class="hover:text-fitnex-orange">COACHES</a>
+            <a href="schedule.html" class="text-fitnex-orange">SCHEDULE</a>
+            <a href="memberships.html" class="hover:text-fitnex-orange">PRICING</a>
+            <a href="tools.html" class="hover:text-fitnex-orange">TOOLS</a>
+            <a href="contact.html" class="bg-fitnex-orange text-white px-8 py-3 rounded-full mt-2 text-sm">JOIN NOW</a>
+        </div>
+    </nav>
+
+    <header class="relative min-h-[60vh] flex items-center pt-20 slant-bottom overflow-hidden bg-fitnex-navy">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070" alt="Timetable Background" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative z-10 w-full max-w-4xl mx-auto px-6 text-center pb-12 fade-up">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-1.5 rounded-full text-xs font-heading tracking-widest mb-6 text-white">
+                <i class="fa-solid fa-calendar-days text-fitnex-orange"></i> MASTER ITINERARY
+            </div>
+            <h1 class="text-5xl md:text-7xl font-heading font-black leading-[1.1] mb-6 text-white">
+                PLAN YOUR <br><span class="text-fitnex-orange">ATTACK.</span>
+            </h1>
+            <p class="text-fitnex-gray font-body text-lg max-w-2xl mx-auto leading-relaxed">
+                Consistency is the only variable that matters. Find your classes, lock in your schedule, and show up. We handle the rest.
+            </p>
+        </div>
+    </header>
+
+    <section class="pt-16 pb-8 bg-fitnex-light z-40 sticky top-[72px] md:top-[76px] border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <h2 class="text-3xl font-heading font-black text-fitnex-navy" id="display-title">MIRPUR HQ</h2>
+                    <p class="font-body text-sm text-fitnex-gray mt-1" id="display-subtitle">Showing schedule for selected branch</p>
+                </div>
+                <div class="flex bg-white p-1.5 rounded-full border border-gray-200 shadow-sm w-full md:w-auto">
+                    <button onclick="setBranch('mirpur')" id="branch-mirpur" class="branch-btn active w-1/2 md:w-auto px-8 py-2.5 rounded-full font-heading font-bold text-sm tracking-widest transition-all">MIRPUR 10</button>
+                    <button onclick="setBranch('uttara')" id="branch-uttara" class="branch-btn text-fitnex-gray w-1/2 md:w-auto px-8 py-2.5 rounded-full font-heading font-bold text-sm tracking-widest transition-all hover:text-fitnex-navy">UTTARA</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-6 bg-white border-b border-gray-100 shadow-sm sticky top-[180px] md:top-[160px] z-30">
+        <div class="max-w-7xl mx-auto px-6 overflow-x-auto">
+            <div class="flex justify-start md:justify-center gap-8 md:gap-12 min-w-[700px] font-heading font-bold text-sm text-fitnex-gray uppercase tracking-wider">
+                <button onclick="setDay('Sunday')" id="day-Sunday" class="day-btn hover:text-fitnex-navy">Sun</button>
+                <button onclick="setDay('Monday')" id="day-Monday" class="day-btn hover:text-fitnex-navy">Mon</button>
+                <button onclick="setDay('Tuesday')" id="day-Tuesday" class="day-btn hover:text-fitnex-navy">Tue</button>
+                <button onclick="setDay('Wednesday')" id="day-Wednesday" class="day-btn hover:text-fitnex-navy">Wed</button>
+                <button onclick="setDay('Thursday')" id="day-Thursday" class="day-btn hover:text-fitnex-navy">Thu</button>
+                <button onclick="setDay('Friday')" id="day-Friday" class="day-btn hover:text-fitnex-navy">Fri</button>
+                <button onclick="setDay('Saturday')" id="day-Saturday" class="day-btn hover:text-fitnex-navy">Sat</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-fitnex-light min-h-[500px]">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="flex flex-col gap-4" id="schedule-container">
+                </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white border-y border-gray-200">
+        <div class="max-w-5xl mx-auto px-6 flex flex-wrap justify-center items-center gap-8 fade-up">
+            <span class="font-heading font-bold text-sm text-fitnex-navy mr-4">INTENSITY KEY:</span>
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-blue-500 shadow-sm"></span>
+                <span class="font-body text-xs font-medium text-fitnex-gray uppercase">Strength / Heavy</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500 shadow-sm"></span>
+                <span class="font-body text-xs font-medium text-fitnex-gray uppercase">HIIT / Cardio</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-green-500 shadow-sm"></span>
+                <span class="font-body text-xs font-medium text-fitnex-gray uppercase">Recovery / Yoga</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-fitnex-navy text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-fitnex-orange/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center relative z-10">
+            <div class="fade-up">
+                <h3 class="text-fitnex-orange font-heading tracking-widest text-sm mb-2">NEVER MISS A BEAT</h3>
+                <h2 class="text-4xl md:text-5xl font-heading font-black mb-6">SYNC TO <br><span class="text-fitnex-orange">YOUR PHONE.</span></h2>
+                <p class="font-body text-fitnex-gray leading-relaxed mb-8">
+                    Booked classes automatically sync to your Apple Calendar or Google Calendar via the FITNEX App. Get push notifications 2 hours before class and automatic reminders for Dhaka traffic.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="bg-fitnex-orange text-white px-6 py-3 rounded-xl font-heading font-bold text-sm hover:bg-fitnex-orangeHover transition shadow-neon">DOWNLOAD APP</a>
+                </div>
+            </div>
+            <div class="fade-up flex justify-center">
+                <div class="w-64 h-80 bg-white/5 border border-white/20 rounded-3xl p-6 backdrop-blur-md shadow-2xl relative transform rotate-6 hover:rotate-0 transition-transform duration-500">
+                    <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+                        <span class="font-heading font-bold text-fitnex-orange">Upcoming</span>
+                        <i class="fa-solid fa-bell text-white"></i>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-4 mb-4">
+                        <h4 class="font-heading font-bold text-white mb-1">ARENA BURN</h4>
+                        <p class="font-body text-xs text-fitnex-gray mb-2">Today, 6:00 PM</p>
+                        <p class="font-body text-[10px] text-fitnex-orange uppercase tracking-widest"><i class="fa-solid fa-location-dot"></i> Mirpur HQ</p>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-4">
+                        <h4 class="font-heading font-bold text-white mb-1">IRON FOUNDATIONS</h4>
+                        <p class="font-body text-xs text-fitnex-gray mb-2">Tomorrow, 7:00 AM</p>
+                        <p class="font-body text-[10px] text-fitnex-orange uppercase tracking-widest"><i class="fa-solid fa-location-dot"></i> Mirpur HQ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-fitnex-light">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 fade-up">
+                <h3 class="text-fitnex-orange font-heading tracking-widest text-sm mb-2">THE ARENA CODE</h3>
+                <h2 class="text-3xl md:text-4xl font-heading font-black text-fitnex-navy">CLASS <span class="text-transparent bg-clip-text bg-gradient-to-r from-fitnex-orange to-yellow-400">ETIQUETTE</span></h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-card transition-shadow fade-up text-center">
+                    <div class="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-ban"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-fitnex-navy mb-2">No Late Entries</h4>
+                    <p class="font-body text-sm text-fitnex-gray leading-relaxed">Doors lock exactly 5 minutes after class begins to ensure zero disruption. Arrive early.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-card transition-shadow fade-up text-center" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-fitnex-navy mb-2">12-Hour Cancellation</h4>
+                    <p class="font-body text-sm text-fitnex-gray leading-relaxed">Classes are strictly capped. Cancel via the app 12 hours prior so waitlisted members can join.</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-card transition-shadow fade-up text-center" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-green-50 text-green-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-spray-can-sparkles"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-fitnex-navy mb-2">Wipe Your Station</h4>
+                    <p class="font-body text-sm text-fitnex-gray leading-relaxed">Hygiene is mandatory. Towels are required on the floor, and equipment must be sanitized post-use.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-t border-gray-200">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="fade-up">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800" class="w-full h-80 object-cover rounded-3xl shadow-card">
+            </div>
+            <div class="fade-up">
+                <h3 class="text-fitnex-orange font-heading tracking-widest text-sm mb-2">SPECIAL EVENTS</h3>
+                <h2 class="text-3xl font-heading font-black text-fitnex-navy mb-6">WEEKEND <br>WARRIOR BOOTCAMPS</h2>
+                <p class="font-body text-fitnex-slate leading-relaxed mb-6">
+                    Every last Saturday of the month, we host specialized 90-minute bootcamps combining members from both Mirpur and Uttara branches. These outdoor/indoor hybrid events feature live DJs, post-workout nutrition stations, and massive calorie burns.
+                </p>
+                <a href="contact.html" class="inline-flex items-center gap-2 text-fitnex-orange font-heading font-bold hover:gap-4 transition-all">Inquire at Front Desk <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-fitnex-light border-y border-gray-200">
+        <div class="max-w-4xl mx-auto px-6 text-center fade-up">
+            <h2 class="text-3xl font-heading font-black text-fitnex-navy mb-4">SCHEDULE DOESN'T FIT?</h2>
+            <p class="font-body text-fitnex-slate mb-8 max-w-2xl mx-auto">
+                If our group class timings conflict with your work schedule, our certified coaches are available for 1-on-1 Personal Training at any time you choose.
+            </p>
+            <a href="trainers.html" class="inline-block bg-white text-fitnex-navy border border-gray-300 font-heading px-8 py-3 rounded-full font-bold hover:bg-fitnex-navy hover:text-white transition shadow-sm">
+                MEET THE COACHES
+            </a>
+        </div>
+    </section>
+
+    <section class="py-24 bg-fitnex-slate text-center text-white slant-top">
+        <div class="max-w-2xl mx-auto px-6 pt-12 fade-up">
+            <h2 class="text-4xl font-heading font-black mb-6">READY TO PUT IN THE <span class="text-fitnex-orange">WORK?</span></h2>
+            <p class="font-body text-fitnex-gray mb-8">Grab your membership and secure your spot in Dhaka's best classes.</p>
+            <a href="memberships.html" class="bg-fitnex-orange text-white font-heading px-10 py-4 rounded-full font-bold hover:bg-fitnex-orangeHover transition-all shadow-neon text-lg">
+                JOIN THE ARENA
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-fitnex-navy pt-20 pb-10 text-white border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="index.html" class="text-3xl font-heading font-black tracking-tight flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-bolt text-fitnex-orange"></i>
+                    FITNEX<span class="text-fitnex-orange">.</span>
+                </a>
+                <p class="text-fitnex-gray font-body text-sm leading-relaxed mb-6">
+                    Redefining fitness in Bangladesh with technology, community, and expert coaching. Stop guessing, start tracking.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-fitnex-slate flex items-center justify-center hover:bg-fitnex-orange transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-fitnex-slate flex items-center justify-center hover:bg-fitnex-orange transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-fitnex-slate flex items-center justify-center hover:bg-fitnex-orange transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-lg mb-6">QUICK LINKS</h4>
+                <ul class="space-y-3 font-body text-sm text-fitnex-gray">
+                    <li><a href="about.html" class="hover:text-fitnex-orange transition">About Arena</a></li>
+                    <li><a href="classes.html" class="hover:text-fitnex-orange transition">Group Classes</a></li>
+                    <li><a href="trainers.html" class="hover:text-fitnex-orange transition">Find a Coach</a></li>
+                    <li><a href="memberships.html" class="hover:text-fitnex-orange transition">Pricing Plans</a></li>
+                    <li><a href="tools.html" class="hover:text-fitnex-orange transition">Fitness Calculators</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-lg mb-6">OUR BRANCHES</h4>
+                <ul class="space-y-4 font-body text-sm text-fitnex-gray">
+                    <li>
+                        <strong class="text-white block mb-1">Mirpur 10 Branch</strong>
+                        Level 3, Fitnex Tower, Section 10<br>Dhaka 1216
+                    </li>
+                    <li>
+                        <strong class="text-white block mb-1">Uttara Branch</strong>
+                        Sector 11, Sonargaon Janapath<br>Dhaka 1230
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-lg mb-6">CONTACT US</h4>
+                <ul class="space-y-4 font-body text-sm text-fitnex-gray">
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-fitnex-orange"></i>
+                        <span>+880 1711 000000</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-fitnex-orange"></i>
+                        <span>hello@fitnex.com.bd</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-clock text-fitnex-orange mt-1"></i>
+                        <span>Sat - Thu: 6 AM - 11 PM<br>Fri: 8 AM - 10 PM</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="font-body text-xs text-fitnex-gray">&copy; 2026 FITNEX Arena Bangladesh. All rights reserved.</p>
+            <div class="flex gap-4 font-body text-xs text-fitnex-gray">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                setTimeout(() => preloader.style.display = 'none', 500);
+            }, 800);
+        });
+
+        // 2. Sticky Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-fitnex-navy', 'shadow-lg');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('bg-fitnex-navy', 'shadow-lg');
+                navbar.classList.add('bg-transparent', 'py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // 3. Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            const icon = mobileBtn.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')){
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // 4. Fade-Up Animations Observer
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => scrollObserver.observe(el));
+
+        // 5. SCHEDULE DATA & LOGIC
+        // Master array of classes (simulating a DB). Includes varied data for Mirpur and Uttara.
+        const scheduleData = [
+            // --- SUNDAY ---
+            { day: "Sunday", branch: "mirpur", timePeriod: "Morning", time: "07:00 AM", title: "Iron Foundations", coach: "Jamil R.", type: "strength", duration: "60 Min" },
+            { day: "Sunday", branch: "mirpur", timePeriod: "Morning", time: "09:00 AM", title: "Arena Burn", coach: "Sadia I.", type: "cardio", duration: "45 Min" },
+            { day: "Sunday", branch: "mirpur", timePeriod: "Evening", time: "06:00 PM", title: "Kinetic Spin", coach: "Fahim A.", type: "cardio", duration: "45 Min" },
+            { day: "Sunday", branch: "mirpur", timePeriod: "Evening", time: "07:30 PM", title: "Flex Flow Yoga", coach: "Nadia Z.", type: "recovery", duration: "50 Min" },
+            
+            { day: "Sunday", branch: "uttara", timePeriod: "Morning", time: "06:30 AM", title: "Arena Burn", coach: "Sadia I.", type: "cardio", duration: "45 Min" },
+            { day: "Sunday", branch: "uttara", timePeriod: "Evening", time: "05:30 PM", title: "Hypertrophy X", coach: "Nabila Z.", type: "strength", duration: "60 Min" },
+            { day: "Sunday", branch: "uttara", timePeriod: "Evening", time: "07:00 PM", title: "Olympic Power", coach: "Tariq M.", type: "strength", duration: "60 Min" },
+
+            // --- MONDAY ---
+            { day: "Monday", branch: "mirpur", timePeriod: "Morning", time: "06:30 AM", title: "Kinetic Spin", coach: "Fahim A.", type: "cardio", duration: "45 Min" },
+            { day: "Monday", branch: "mirpur", timePeriod: "Evening", time: "05:00 PM", title: "Arena Burn", coach: "Sadia I.", type: "cardio", duration: "45 Min" },
+            { day: "Monday", branch: "mirpur", timePeriod: "Evening", time: "06:30 PM", title: "Hypertrophy X", coach: "Jamil R.", type: "strength", duration: "60 Min" },
+            
+            { day: "Monday", branch: "uttara", timePeriod: "Morning", time: "07:00 AM", title: "Flex Flow Yoga", coach: "Nadia Z.", type: "recovery", duration: "50 Min" },
+            { day: "Monday", branch: "uttara", timePeriod: "Evening", time: "06:00 PM", title: "Iron Foundations", coach: "Nabila Z.", type: "strength", duration: "60 Min" },
+            { day: "Monday", branch: "uttara", timePeriod: "Evening", time: "07:30 PM", title: "Arena Burn", coach: "Sadia I.", type: "cardio", duration: "45 Min" },
+
+            // --- TUESDAY ---
+            { day: "Tuesday", branch: "mirpur", timePeriod: "Morning", time: "07:00 AM", title: "Arena Burn", coach: "Sadia I.", type: "cardio", duration: "45 Min" },
+            { day: "Tuesday", branch: "mirpur", timePeriod: "Morning", time: "10:00 AM", title: "Flex Flow Yoga", coach: "Nadia Z.", type: "recovery", duration: "50 Min" },
+            { day: "Tuesday", branch: "mirpur", timePeriod: "Evening", time: "06:00 PM", title: "Olympic Power", coach: "Rakib H.", type: "strength", duration: "60 Min" },
+            
+            { day: "Tuesday", branch: "uttara", timePeriod: "Morning", time: "06:30 AM", title: "Kinetic Spin", coach: "Fahim A.", type: "cardio", duration: "45 Min" },
+            { day: "Tuesday", branch: "uttara", timePeriod: "Evening", time: "05:30 PM", title: "Hypertrophy X", coach: "Tariq M.", type: "strength", duration: "60 Min" },
+
+            // --- WEDNESDAY ---
+            { day: "Wednesday", branch: "mirpur", timePeriod: "Morning", time: "06:30 AM", title: "Iron Foundations", coach: "Jamil R.", type: "strength", duration: "60 Min" },
+            { day: "Wednesday", branch: "mirpur", timePeriod: "Evening", time: "06:30 PM", title: "Arena Burn", coach: "Sadia I.", type: "cardio", duration: "45 Min" },
+            
+            { day: "Wednesday", branch: "uttara", timePeriod: "Morning", time: "07:00 AM", title: "Flex Flow Yoga", coach: "Nadia Z.", type: "recovery", duration: "50 Min" },
+            { day: "Wednesday", branch: "uttara", timePeriod: "Evening", time: "06:00 PM", title: "Kinetic Spin", coach: "Fahim A.", type: "cardio", duration: "45 Min" },
+            { day: "Wednesday", branch: "uttara", timePeriod: "Evening", time: "07:30 PM", title: "Iron Foundations", coach: "Nabila Z.", type: "strength", duration: "60 Min" },
+
+            // --- THURSDAY ---
+            { day: "Thursday", branch: "mirpur", timePeriod: "Morning", time: "07:00 AM", title: "Arena Burn", coach: "Sadia I.", type: "cardio", duration: "45 Min" },
+            { day: "Thursday", branch: "mirpur", timePeriod: "Evening", time: "05:00 PM", title: "Hypertrophy X", coach: "Jamil R.", type: "strength", duration: "60 Min" },
+            { day: "Thursday", branch: "mirpur", timePeriod: "Evening", time: "07:00 PM", title: "Flex Flow Yoga", coach: "Nadia Z.", type: "recovery", duration: "50 Min" },
+            
+            { day: "Thursday", branch: "uttara", timePeriod: "Morning", time: "06:30 AM", title: "Olympic Power", coach: "Tariq M.", type: "strength", duration: "60 Min" },
+            { day: "Thursday", branch: "uttara", timePeriod: "Evening", time: "06:30 PM", title: "Arena Burn", coach: "Sadia I.", type: "cardio", duration: "45 Min" },
+
+            // --- FRIDAY (Jumu'ah Adjusted) ---
+            { day: "Friday", branch: "mirpur", timePeriod: "Morning", time: "08:30 AM", title: "Weekend Burn (Extended)", coach: "Sadia I.", type: "cardio", duration: "60 Min" },
+            { day: "Friday", branch: "mirpur", timePeriod: "Morning", time: "10:30 AM", title: "Flex Flow Yoga", coach: "Nadia Z.", type: "recovery", duration: "50 Min" },
+            { day: "Friday", branch: "mirpur", timePeriod: "Afternoon", time: "01:00 PM", title: "JUMU'AH PRAYER PAUSE", coach: "Facility Closed", type: "break", duration: "2 Hrs" },
+            { day: "Friday", branch: "mirpur", timePeriod: "Evening", time: "05:30 PM", title: "Open Lifting", coach: "Floor Coach", type: "strength", duration: "Open" },
+
+            { day: "Friday", branch: "uttara", timePeriod: "Morning", time: "09:00 AM", title: "Kinetic Spin", coach: "Fahim A.", type: "cardio", duration: "45 Min" },
+            { day: "Friday", branch: "uttara", timePeriod: "Afternoon", time: "01:00 PM", title: "JUMU'AH PRAYER PAUSE", coach: "Facility Closed", type: "break", duration: "2 Hrs" },
+            { day: "Friday", branch: "uttara", timePeriod: "Evening", time: "06:00 PM", title: "Hypertrophy X", coach: "Nabila Z.", type: "strength", duration: "60 Min" },
+
+            // --- SATURDAY ---
+            { day: "Saturday", branch: "mirpur", timePeriod: "Morning", time: "07:00 AM", title: "Iron Foundations", coach: "Jamil R.", type: "strength", duration: "60 Min" },
+            { day: "Saturday", branch: "mirpur", timePeriod: "Morning", time: "09:00 AM", title: "Kinetic Spin", coach: "Fahim A.", type: "cardio", duration: "45 Min" },
+            { day: "Saturday", branch: "mirpur", timePeriod: "Evening", time: "06:00 PM", title: "Arena Burn", coach: "Sadia I.", type: "cardio", duration: "45 Min" },
+            
+            { day: "Saturday", branch: "uttara", timePeriod: "Morning", time: "07:30 AM", title: "Flex Flow Yoga", coach: "Nadia Z.", type: "recovery", duration: "50 Min" },
+            { day: "Saturday", branch: "uttara", timePeriod: "Evening", time: "05:00 PM", title: "Arena Burn", coach: "Sadia I.", type: "cardio", duration: "45 Min" },
+            { day: "Saturday", branch: "uttara", timePeriod: "Evening", time: "07:00 PM", title: "Olympic Power", coach: "Tariq M.", type: "strength", duration: "60 Min" }
+        ];
+
+        let currentBranch = "mirpur";
+        let currentDay = "Monday"; // Will be overridden by auto-detect
+        let currentTimeFilter = "all";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Auto-detect current day
+            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            currentDay = days[new Date().getDay()];
+            
+            // Set active day tab and scroll into view (for mobile)
+            document.querySelectorAll('.day-btn').forEach(btn => btn.classList.remove('active'));
+            const todayBtn = document.getElementById(`day-${currentDay}`);
+            if(todayBtn) {
+                todayBtn.classList.add('active');
+                todayBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+            }
+            
+            updateDisplayTitles();
+            renderSchedule();
+        });
+
+        // Toggle Logic Functions
+        function setBranch(branch) {
+            currentBranch = branch;
+            document.getElementById('branch-mirpur').classList.toggle('active', branch === 'mirpur');
+            document.getElementById('branch-mirpur').classList.toggle('text-fitnex-gray', branch !== 'mirpur');
+            document.getElementById('branch-uttara').classList.toggle('active', branch === 'uttara');
+            document.getElementById('branch-uttara').classList.toggle('text-fitnex-gray', branch !== 'uttara');
+            updateDisplayTitles();
+            renderSchedule();
+        }
+
+        function setDay(day) {
+            currentDay = day;
+            document.querySelectorAll('.day-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`day-${day}`).classList.add('active');
+            renderSchedule();
+        }
+
+        function setTime(time) {
+            currentTimeFilter = time;
+            document.querySelectorAll('.time-filter').forEach(btn => {
+                btn.classList.remove('active', 'bg-fitnex-navy', 'text-fitnex-orange', 'border-fitnex-navy');
+                btn.classList.add('border-gray-300', 'text-gray-500');
+            });
+            const activeBtn = document.getElementById(`time-${time}`);
+            activeBtn.classList.remove('border-gray-300', 'text-gray-500');
+            activeBtn.classList.add('active', 'bg-fitnex-navy', 'text-fitnex-orange', 'border-fitnex-navy');
+            renderSchedule();
+        }
+
+        function updateDisplayTitles() {
+            const titles = { 'mirpur': 'MIRPUR HQ', 'uttara': 'UTTARA SECTOR 11' };
+            document.getElementById('display-title').innerText = titles[currentBranch];
+        }
+
+        function renderSchedule() {
+            const grid = document.getElementById('schedule-container');
+            grid.innerHTML = ''; 
+
+            // Filter Data
+            let filtered = scheduleData.filter(item => item.branch === currentBranch && item.day === currentDay);
+            if (currentTimeFilter !== 'all') {
+                filtered = filtered.filter(item => item.timePeriod === currentTimeFilter || item.type === 'break');
+            }
+
+            // Handle Empty State
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="bg-white rounded-2xl p-12 text-center border border-gray-100 shadow-sm">
+                        <i class="fa-regular fa-calendar-xmark text-4xl text-gray-300 mb-4"></i>
+                        <h4 class="font-heading font-bold text-fitnex-navy text-lg">No Sessions Found</h4>
+                        <p class="font-body text-sm text-fitnex-gray mt-2">Try selecting a different time or branch.</p>
+                    </div>`;
+                return;
+            }
+
+            // Render Rows
+            filtered.forEach((item, index) => {
+                let isBreak = item.type === 'break';
+                
+                // Determine Colors based on type
+                let colorClass = "bg-fitnex-orange"; // default
+                if(item.type === "strength") colorClass = "bg-blue-500";
+                if(item.type === "cardio") colorClass = "bg-red-500";
+                if(item.type === "recovery") colorClass = "bg-green-500";
+                if(isBreak) colorClass = "bg-gray-300";
+
+                let rowBg = isBreak ? "bg-gray-50 border-gray-200" : "bg-white border-gray-100 hover:shadow-card hover:border-fitnex-orange";
+                let titleColor = isBreak ? "text-gray-500" : "text-fitnex-navy";
+
+                const html = `
+                    <div class="schedule-row ${rowBg} border rounded-2xl p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all group" style="transition-delay: ${index * 0.05}s">
+                        
+                        <div class="flex items-center gap-6 md:w-1/3">
+                            <div class="w-3 h-3 rounded-full ${colorClass} shrink-0"></div>
+                            <div>
+                                <h4 class="font-heading font-black text-xl md:text-2xl ${titleColor}">${item.time}</h4>
+                                <span class="font-body text-xs font-bold text-fitnex-gray uppercase tracking-widest block mt-1">${item.duration}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="md:w-1/3">
+                            <h3 class="font-heading font-bold text-lg md:text-xl ${titleColor} mb-1 uppercase tracking-wide">${item.title}</h3>
+                            <p class="font-body text-sm font-medium ${isBreak ? 'text-gray-400' : 'text-fitnex-slate'}">
+                                ${!isBreak ? `<i class="fa-solid fa-user-astronaut text-fitnex-orange mr-1"></i>` : ''} ${item.coach}
+                            </p>
+                        </div>
+                        
+                        <div class="md:w-1/3 text-left md:text-right">
+                            ${!isBreak ? `
+                                <a href="classes.html" class="inline-block bg-fitnex-light text-fitnex-navy border border-gray-200 px-6 py-2.5 rounded-xl font-heading font-bold text-xs hover:bg-fitnex-navy hover:text-white transition-colors w-full md:w-auto text-center">
+                                    BOOK IN APP
+                                </a>
+                            ` : `
+                                <span class="font-body text-xs font-bold text-gray-400 uppercase tracking-widest">FACILITY PAUSE</span>
+                            `}
+                        </div>
+                        
+                    </div>
+                `;
+                grid.innerHTML += html;
+            });
+
+            // Trigger enter animations
+            setTimeout(() => {
+                document.querySelectorAll('.schedule-row').forEach(row => row.classList.add('show'));
+            }, 50);
+        }
+    </script>
+</body>
+</html>

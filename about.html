@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | FITNEX Arena</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fitnex: {
+                            orange: '#FF5722',
+                            orangeHover: '#E64A19',
+                            navy: '#0F172A',
+                            slate: '#1E293B',
+                            light: '#F8FAFC',
+                            gray: '#94A3B8'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Montserrat"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 10px 30px -5px rgba(15, 23, 42, 0.08)',
+                        'neon': '0 0 20px rgba(255, 87, 34, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F8FAFC; color: #1E293B; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; text-transform: uppercase; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #FF5722; border-radius: 4px; }
+
+        /* Dynamic Shapes */
+        .slant-bottom { clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+        .slant-top { clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%); }
+        
+        /* Image Overlays */
+        .hero-overlay { background: linear-gradient(90deg, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0.4) 100%); }
+        
+        /* Fade Animations */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* Timeline Styles */
+        .timeline-line { transition: height 0.5s ease; }
+        .timeline-node { transition: all 0.4s ease; border: 4px solid #1E293B; background: #0F172A; }
+        .timeline-node.active { border-color: #FF5722; background: #FF5722; box-shadow: 0 0 15px rgba(255, 87, 34, 0.5); transform: scale(1.2); }
+        .timeline-text { opacity: 0.3; transition: opacity 0.4s ease; }
+        .timeline-node.active + .timeline-text { opacity: 1; }
+    </style>
+</head>
+<body class="selection:bg-fitnex-orange selection:text-white">
+
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent py-4 border-b border-white/10 text-white">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-heading font-black tracking-tight flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-fitnex-orange"></i>
+                FITNEX<span class="text-fitnex-orange">.</span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 font-heading tracking-wide text-sm">
+                <li><a href="index.html" class="hover:text-fitnex-orange transition-colors">HOME</a></li>
+                <li><a href="about.html" class="text-fitnex-orange">ABOUT</a></li>
+                <li><a href="classes.html" class="hover:text-fitnex-orange transition-colors">CLASSES</a></li>
+                <li><a href="trainers.html" class="hover:text-fitnex-orange transition-colors">COACHES</a></li>
+                <li><a href="schedule.html" class="hover:text-fitnex-orange transition-colors">SCHEDULE</a></li>
+                <li><a href="memberships.html" class="hover:text-fitnex-orange transition-colors">PRICING</a></li>
+                <li><a href="tools.html" class="hover:text-fitnex-orange transition-colors">TOOLS</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block bg-fitnex-orange text-white font-heading px-6 py-2.5 text-sm font-bold rounded-full hover:bg-fitnex-orangeHover transition-all shadow-neon transform hover:-translate-y-1">
+                    JOIN THE ARENA
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-2xl hover:text-fitnex-orange transition">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-fitnex-navy border-b border-fitnex-slate flex-col items-center py-6 gap-4 font-heading text-lg shadow-2xl">
+            <a href="index.html" class="hover:text-fitnex-orange">HOME</a>
+            <a href="about.html" class="text-fitnex-orange">ABOUT</a>
+            <a href="classes.html" class="hover:text-fitnex-orange">CLASSES</a>
+            <a href="trainers.html" class="hover:text-fitnex-orange">COACHES</a>
+            <a href="schedule.html" class="hover:text-fitnex-orange">SCHEDULE</a>
+            <a href="memberships.html" class="hover:text-fitnex-orange">PRICING</a>
+            <a href="tools.html" class="hover:text-fitnex-orange">TOOLS</a>
+            <a href="contact.html" class="bg-fitnex-orange text-white px-8 py-3 rounded-full mt-2 text-sm">JOIN NOW</a>
+        </div>
+    </nav>
+
+    <header class="relative min-h-[70vh] flex items-center pt-20 slant-bottom overflow-hidden bg-fitnex-navy">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070" alt="Gym Community" class="w-full h-full object-cover opacity-60 grayscale">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative z-10 w-full max-w-4xl mx-auto px-6 text-center pb-20 fade-up">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-1.5 rounded-full text-xs font-heading tracking-widest mb-6 text-white">
+                <i class="fa-solid fa-fire text-fitnex-orange"></i> MORE THAN A GYM
+            </div>
+            <h1 class="text-5xl md:text-7xl font-heading font-black leading-[1.1] mb-6 text-white">
+                THE ARENA <br><span class="text-fitnex-orange">STORY.</span>
+            </h1>
+            <p class="text-fitnex-gray font-body text-lg max-w-2xl mx-auto leading-relaxed">
+                We didn't just want to build another place to lift weights. We wanted to build a movement. A data-driven, highly supportive fitness culture right here in Dhaka.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-24 bg-fitnex-light">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative fade-up">
+                <div class="absolute inset-0 bg-fitnex-orange transform translate-x-4 translate-y-4 rounded-3xl -z-10"></div>
+                <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=800" alt="Founder working out" class="rounded-3xl w-full h-auto object-cover relative z-10 border-4 border-white shadow-card">
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl z-20 max-w-xs">
+                    <h4 class="font-heading font-black text-fitnex-navy text-xl">EST. 2022</h4>
+                    <p class="font-body text-sm text-fitnex-gray">Mirpur, Dhaka, Bangladesh</p>
+                </div>
+            </div>
+            <div class="fade-up" style="transition-delay: 0.2s;">
+                <h3 class="text-fitnex-orange font-heading tracking-widest text-sm mb-2">HOW IT STARTED</h3>
+                <h2 class="text-4xl md:text-5xl font-heading font-black text-fitnex-navy mb-6">BRIDGING <span class="text-fitnex-orange">THE GAP</span></h2>
+                <p class="font-body text-fitnex-slate leading-relaxed mb-6">
+                    A few years ago, the fitness scene in Dhaka was polarized. You either trained in a rusty, overcrowded "deshi" gym with zero guidance, or you paid exorbitant fees at a 5-star hotel gym that lacked real energy.
+                </p>
+                <p class="font-body text-fitnex-slate leading-relaxed mb-8">
+                    FITNEX Arena was created to fill that void. We brought in premium biomechanical equipment, integrated a custom tracking app, and hired certified coaches who actually care. Our first branch in Mirpur 10 became a massive success because we focused on one thing: <strong>Community Results.</strong>
+                </p>
+                <div class="flex items-center gap-4 border-l-4 border-fitnex-orange pl-4 py-2">
+                    <div>
+                        <h4 class="font-heading font-bold text-fitnex-navy text-lg">Nafis Rahman</h4>
+                        <p class="font-body text-sm text-fitnex-gray">Founder & CEO</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white relative">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-blue-50 rounded-full blur-3xl -z-10"></div>
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-8">
+            <div class="bg-fitnex-light p-10 rounded-3xl border border-gray-100 hover:border-fitnex-orange transition-colors group fade-up">
+                <div class="w-16 h-16 bg-fitnex-orange/10 text-fitnex-orange rounded-full flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <h3 class="text-2xl font-heading font-black text-fitnex-navy mb-4">OUR MISSION</h3>
+                <p class="font-body text-fitnex-slate leading-relaxed">
+                    To democratize elite fitness in Bangladesh. We provide world-class facilities, scientific coaching, and technological integration at an accessible price point for the modern professional.
+                </p>
+            </div>
+            <div class="bg-fitnex-navy p-10 rounded-3xl border border-fitnex-slate hover:border-fitnex-orange transition-colors group fade-up" style="transition-delay: 0.2s;">
+                <div class="w-16 h-16 bg-white/10 text-white rounded-full flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-eye"></i>
+                </div>
+                <h3 class="text-2xl font-heading font-black text-white mb-4">OUR VISION</h3>
+                <p class="font-body text-fitnex-gray leading-relaxed">
+                    To become the largest, most technologically advanced network of fitness arenas in South Asia, creating a culture where preventative health is prioritized over reactive medicine.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-fitnex-navy text-white relative slant-top slant-bottom">
+        <div class="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 fade-up">
+                <h3 class="text-fitnex-orange font-heading tracking-widest text-sm mb-2">OUR EVOLUTION</h3>
+                <h2 class="text-4xl md:text-5xl font-heading font-black text-white">THE ARENA <span class="text-fitnex-orange">TIMELINE</span></h2>
+            </div>
+
+            <div class="relative pl-8 md:pl-0">
+                <div class="absolute left-[31px] md:left-1/2 top-0 bottom-0 w-1 bg-fitnex-slate transform md:-translate-x-1/2 rounded-full"></div>
+                
+                <div class="space-y-24">
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between timeline-row">
+                        <div class="hidden md:block md:w-5/12 text-right pr-8 timeline-text">
+                            <h3 class="text-2xl font-heading font-bold text-fitnex-orange">Mirpur HQ Opens</h3>
+                            <p class="font-body text-fitnex-gray text-sm mt-2">The first 8,000 sq ft facility launches in Section 10, bringing smart-tech equipment to the neighborhood.</p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 rounded-full transform -translate-x-[5px] md:-translate-x-1/2 z-10 timeline-node flex items-center justify-center"></div>
+                        <div class="md:w-5/12 pl-12 md:pl-8 timeline-text">
+                            <h4 class="text-5xl font-heading font-black text-white opacity-20">2022</h4>
+                            <div class="block md:hidden mt-2">
+                                <h3 class="text-xl font-heading font-bold text-fitnex-orange">Mirpur HQ Opens</h3>
+                                <p class="font-body text-fitnex-gray text-sm mt-2">The first 8,000 sq ft facility launches in Section 10.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between timeline-row">
+                        <div class="hidden md:block md:w-5/12 text-right pr-8 timeline-text">
+                            <h4 class="text-5xl font-heading font-black text-white opacity-20">2023</h4>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 rounded-full transform -translate-x-[5px] md:-translate-x-1/2 z-10 timeline-node flex items-center justify-center"></div>
+                        <div class="md:w-5/12 pl-12 md:pl-8 timeline-text">
+                            <h3 class="text-2xl font-heading font-bold text-fitnex-orange">Fitnex App Launch</h3>
+                            <p class="font-body text-fitnex-gray text-sm mt-2">We digitized the experience. Members can now book classes, track body composition, and enter via QR code.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between timeline-row">
+                        <div class="hidden md:block md:w-5/12 text-right pr-8 timeline-text">
+                            <h3 class="text-2xl font-heading font-bold text-fitnex-orange">Uttara Expansion</h3>
+                            <p class="font-body text-fitnex-gray text-sm mt-2">Opening our second massive 12,000 sq ft facility in Uttara Sector 11, introducing the new functional turf zone.</p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 rounded-full transform -translate-x-[5px] md:-translate-x-1/2 z-10 timeline-node flex items-center justify-center"></div>
+                        <div class="md:w-5/12 pl-12 md:pl-8 timeline-text">
+                            <h4 class="text-5xl font-heading font-black text-white opacity-20">2024</h4>
+                            <div class="block md:hidden mt-2">
+                                <h3 class="text-xl font-heading font-bold text-fitnex-orange">Uttara Expansion</h3>
+                                <p class="font-body text-fitnex-gray text-sm mt-2">Opening our second massive 12,000 sq ft facility.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between timeline-row">
+                        <div class="hidden md:block md:w-5/12 text-right pr-8 timeline-text">
+                            <h4 class="text-5xl font-heading font-black text-white opacity-20">2026</h4>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 rounded-full transform -translate-x-[5px] md:-translate-x-1/2 z-10 timeline-node flex items-center justify-center"></div>
+                        <div class="md:w-5/12 pl-12 md:pl-8 timeline-text">
+                            <h3 class="text-2xl font-heading font-bold text-fitnex-orange">Dominating Dhaka</h3>
+                            <p class="font-body text-fitnex-gray text-sm mt-2">Crossing 3,500 active members and preparing blueprints for our upcoming Dhanmondi mega-arena.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-heading font-black text-fitnex-navy mb-16 fade-up">THE ARENA <span class="text-fitnex-orange">CODE</span></h2>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="p-8 border border-gray-100 rounded-2xl hover:border-fitnex-orange hover:shadow-neon transition-all group fade-up">
+                    <i class="fa-solid fa-hand-fist text-4xl text-fitnex-slate mb-4 group-hover:text-fitnex-orange transition-colors"></i>
+                    <h4 class="font-heading font-bold text-xl text-fitnex-navy mb-2">HARD WORK</h4>
+                    <p class="font-body text-sm text-fitnex-gray">No magic pills. We believe in consistent, daily effort and tracking your progressive overload.</p>
+                </div>
+                <div class="p-8 border border-gray-100 rounded-2xl hover:border-fitnex-orange hover:shadow-neon transition-all group fade-up" style="transition-delay: 0.1s;">
+                    <i class="fa-solid fa-microchip text-4xl text-fitnex-slate mb-4 group-hover:text-fitnex-orange transition-colors"></i>
+                    <h4 class="font-heading font-bold text-xl text-fitnex-navy mb-2">TECH DRIVEN</h4>
+                    <p class="font-body text-sm text-fitnex-gray">We utilize modern apps and biometric equipment to remove the guesswork from your fitness journey.</p>
+                </div>
+                <div class="p-8 border border-gray-100 rounded-2xl hover:border-fitnex-orange hover:shadow-neon transition-all group fade-up" style="transition-delay: 0.2s;">
+                    <i class="fa-solid fa-users text-4xl text-fitnex-slate mb-4 group-hover:text-fitnex-orange transition-colors"></i>
+                    <h4 class="font-heading font-bold text-xl text-fitnex-navy mb-2">NO EGOS</h4>
+                    <p class="font-body text-sm text-fitnex-gray">Leave your ego at the door. Our community is inclusive, supportive, and celebrates everyone's wins.</p>
+                </div>
+                <div class="p-8 border border-gray-100 rounded-2xl hover:border-fitnex-orange hover:shadow-neon transition-all group fade-up" style="transition-delay: 0.3s;">
+                    <i class="fa-solid fa-spray-can-sparkles text-4xl text-fitnex-slate mb-4 group-hover:text-fitnex-orange transition-colors"></i>
+                    <h4 class="font-heading font-bold text-xl text-fitnex-navy mb-2">PRISTINE</h4>
+                    <p class="font-body text-sm text-fitnex-gray">Uncompromising hygiene standards. Equipment is sanitized hourly, maintaining a premium environment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-fitnex-light border-y border-gray-200 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12 fade-up">
+                <div>
+                    <h3 class="text-fitnex-orange font-heading tracking-widest text-sm mb-2">TAKE A LOOK INSIDE</h3>
+                    <h2 class="text-4xl font-heading font-black text-fitnex-navy">THE <span class="text-fitnex-orange">FACILITIES</span></h2>
+                </div>
+                <div class="flex gap-3 hidden md:flex">
+                    <button id="gal-prev" class="w-12 h-12 rounded-full border-2 border-fitnex-navy text-fitnex-navy flex items-center justify-center hover:bg-fitnex-navy hover:text-white transition"><i class="fa-solid fa-arrow-left"></i></button>
+                    <button id="gal-next" class="w-12 h-12 rounded-full bg-fitnex-orange text-white flex items-center justify-center hover:bg-fitnex-orangeHover transition shadow-md"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="relative w-full overflow-hidden rounded-3xl shadow-card fade-up">
+                <div id="gallery-track" class="flex transition-transform duration-500 ease-in-out h-[400px] md:h-[600px]">
+                    
+                    <div class="min-w-full h-full relative">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-fitnex-navy via-transparent to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-3xl font-heading font-black mb-1">The Iron Grid</h3>
+                            <p class="font-body font-medium">Equipped with Matrix & Rogue standard racks.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="min-w-full h-full relative">
+                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-fitnex-navy via-transparent to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-3xl font-heading font-black mb-1">Cardio Atrium</h3>
+                            <p class="font-body font-medium">Smart treadmills featuring Netflix & Apple Watch sync.</p>
+                        </div>
+                    </div>
+
+                    <div class="min-w-full h-full relative">
+                        <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=1200" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-fitnex-navy via-transparent to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-3xl font-heading font-black mb-1">HIIT & Turf Zone</h3>
+                            <p class="font-body font-medium">Prowler sleds, battle ropes, and assault bikes.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="flex justify-center gap-4 mt-8 md:hidden">
+                <button id="gal-prev-mob" class="w-12 h-12 rounded-full border-2 border-fitnex-navy text-fitnex-navy flex items-center justify-center"><i class="fa-solid fa-arrow-left"></i></button>
+                <button id="gal-next-mob" class="w-12 h-12 rounded-full bg-fitnex-orange text-white flex items-center justify-center shadow-md"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute right-0 top-1/2 transform -translate-y-1/2 w-[500px] h-[500px] bg-orange-50 rounded-full blur-[100px] -z-10"></div>
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1 fade-up relative">
+                <div class="absolute -top-4 -left-4 w-24 h-24 bg-fitnex-orange rounded-full mix-blend-multiply opacity-50 z-0"></div>
+                <img src="https://images.unsplash.com/photo-1552674605-15c37127ea64?q=80&w=800" alt="Marathon" class="rounded-3xl shadow-card relative z-10">
+                <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur px-4 py-2 rounded-xl text-fitnex-navy font-heading font-bold shadow-lg z-20">
+                    Dhaka Night Run '25
+                </div>
+            </div>
+            <div class="order-1 md:order-2 fade-up">
+                <h3 class="text-fitnex-orange font-heading tracking-widest text-sm mb-2">BEYOND THE WALLS</h3>
+                <h2 class="text-4xl md:text-5xl font-heading font-black text-fitnex-navy mb-6">FUELING DHAKA'S <br>FITNESS CULTURE</h2>
+                <p class="font-body text-fitnex-slate leading-relaxed mb-6">
+                    Our impact doesn't stop at the gym doors. FITNEX Arena is a proud sponsor and organizer of local community events, driving a culture of health across Bangladesh.
+                </p>
+                <p class="font-body text-fitnex-slate leading-relaxed mb-8">
+                    From hosting the annual "Dhaka Night Run" in Hatirjheel to organizing free outdoor bootcamp sessions in Justice Shahabuddin Park, we are committed to making fitness accessible and exciting for the youth.
+                </p>
+                <a href="#" class="inline-flex items-center gap-2 text-fitnex-orange font-heading font-bold hover:gap-4 transition-all">Explore Upcoming Events <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-fitnex-light border-y border-gray-200">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-heading font-black text-fitnex-navy mb-16 fade-up">THE MINDS BEHIND <span class="text-fitnex-orange">FITNEX</span></h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-card transition-shadow fade-up text-left">
+                    <div class="flex items-center gap-6 mb-6">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200" class="w-20 h-20 rounded-full object-cover border-2 border-fitnex-orange">
+                        <div>
+                            <h4 class="font-heading font-bold text-xl text-fitnex-navy">Nafis Rahman</h4>
+                            <p class="font-body text-fitnex-orange text-sm font-bold">Founder & CEO</p>
+                        </div>
+                    </div>
+                    <p class="font-body text-sm text-fitnex-gray leading-relaxed">
+                        An ex-corporate banker turned fitness entrepreneur. Nafis envisioned a gym that operates with the efficiency of a tech startup, bringing structured, data-driven training to Dhaka.
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-card transition-shadow fade-up text-left" style="transition-delay: 0.2s;">
+                    <div class="flex items-center gap-6 mb-6">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200" class="w-20 h-20 rounded-full object-cover border-2 border-fitnex-orange">
+                        <div>
+                            <h4 class="font-heading font-bold text-xl text-fitnex-navy">Tariq Hasan</h4>
+                            <p class="font-body text-fitnex-orange text-sm font-bold">Head of Operations</p>
+                        </div>
+                    </div>
+                    <p class="font-body text-sm text-fitnex-gray leading-relaxed">
+                        With over 10 years managing premium facilities in Dubai, Tariq ensures that the FITNEX standard of hygiene, customer service, and equipment maintenance is flawlessly executed daily.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-fitnex-navy slant-top slant-bottom text-white relative my-12">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/circuit-board.png')]"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10 py-12 fade-up">
+            <i class="fa-solid fa-briefcase text-5xl text-fitnex-orange mb-6 animate-bounce-slow"></i>
+            <h2 class="text-4xl md:text-5xl font-heading font-black mb-6">JOIN THE <span class="text-fitnex-orange">ARENA SQUAD</span></h2>
+            <p class="font-body text-lg text-fitnex-gray mb-10 max-w-2xl mx-auto">
+                We are actively hiring certified trainers, tech-savvy front desk operatives, and digital marketers to join our expanding team in Dhaka. We pay top market rates for top-tier talent.
+            </p>
+            <a href="contact.html" class="bg-fitnex-orange text-white font-heading px-8 py-4 rounded-full font-bold hover:bg-white hover:text-fitnex-navy transition-all shadow-neon">
+                VIEW OPEN POSITIONS
+            </a>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white overflow-hidden fade-up">
+        <div class="max-w-6xl mx-auto px-6 bg-fitnex-light rounded-3xl border border-gray-200 p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
+            <div>
+                <h3 class="text-2xl font-heading font-black text-fitnex-navy mb-2">Track. Book. Dominate.</h3>
+                <p class="font-body text-fitnex-gray mb-6">Download the FITNEX App to manage your membership seamlessly.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="bg-fitnex-navy text-white px-5 py-2.5 rounded-xl font-heading font-bold text-sm flex items-center gap-2 hover:bg-fitnex-slate transition"><i class="fa-brands fa-apple text-xl"></i> App Store</a>
+                    <a href="#" class="bg-white border border-gray-300 text-fitnex-navy px-5 py-2.5 rounded-xl font-heading font-bold text-sm flex items-center gap-2 hover:bg-gray-50 transition"><i class="fa-brands fa-google-play text-lg"></i> Google Play</a>
+                </div>
+            </div>
+            <div class="shrink-0 flex items-center justify-center w-24 h-24 bg-white rounded-2xl shadow-card rotate-12">
+                <i class="fa-solid fa-qrcode text-5xl text-fitnex-navy"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-fitnex-slate text-center text-white">
+        <div class="max-w-2xl mx-auto px-6 fade-up">
+            <h2 class="text-4xl font-heading font-black mb-6">ENOUGH READING. <br><span class="text-fitnex-orange">START LIFTING.</span></h2>
+            <p class="font-body text-fitnex-gray mb-8">Join the fastest-growing fitness community in Bangladesh today.</p>
+            <a href="memberships.html" class="bg-fitnex-orange text-white font-heading px-10 py-4 rounded-full font-bold hover:bg-fitnex-orangeHover transition-all shadow-neon text-lg">
+                GET YOUR PASS
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-fitnex-navy pt-20 pb-10 text-white border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="index.html" class="text-3xl font-heading font-black tracking-tight flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-bolt text-fitnex-orange"></i>
+                    FITNEX<span class="text-fitnex-orange">.</span>
+                </a>
+                <p class="text-fitnex-gray font-body text-sm leading-relaxed mb-6">
+                    Redefining fitness in Bangladesh with technology, community, and expert coaching. Stop guessing, start tracking.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-fitnex-slate flex items-center justify-center hover:bg-fitnex-orange transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-fitnex-slate flex items-center justify-center hover:bg-fitnex-orange transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-fitnex-slate flex items-center justify-center hover:bg-fitnex-orange transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-lg mb-6">QUICK LINKS</h4>
+                <ul class="space-y-3 font-body text-sm text-fitnex-gray">
+                    <li><a href="about.html" class="text-fitnex-orange transition">About Arena</a></li>
+                    <li><a href="classes.html" class="hover:text-fitnex-orange transition">Group Classes</a></li>
+                    <li><a href="trainers.html" class="hover:text-fitnex-orange transition">Find a Coach</a></li>
+                    <li><a href="memberships.html" class="hover:text-fitnex-orange transition">Pricing Plans</a></li>
+                    <li><a href="tools.html" class="hover:text-fitnex-orange transition">Fitness Calculators</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-lg mb-6">OUR BRANCHES</h4>
+                <ul class="space-y-4 font-body text-sm text-fitnex-gray">
+                    <li>
+                        <strong class="text-white block mb-1">Mirpur 10 Branch</strong>
+                        Level 3, Fitnex Tower, Section 10<br>Dhaka 1216
+                    </li>
+                    <li>
+                        <strong class="text-white block mb-1">Uttara Branch</strong>
+                        Sector 11, Sonargaon Janapath<br>Dhaka 1230
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-lg mb-6">CONTACT US</h4>
+                <ul class="space-y-4 font-body text-sm text-fitnex-gray">
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-fitnex-orange"></i>
+                        <span>+880 1711 000000</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-fitnex-orange"></i>
+                        <span>hello@fitnex.com.bd</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-clock text-fitnex-orange mt-1"></i>
+                        <span>Sat - Thu: 6 AM - 11 PM<br>Fri: 8 AM - 10 PM</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="font-body text-xs text-fitnex-gray">&copy; 2026 FITNEX Arena Bangladesh. All rights reserved.</p>
+            <div class="flex gap-4 font-body text-xs text-fitnex-gray">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Sticky Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-fitnex-navy', 'shadow-lg');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('bg-fitnex-navy', 'shadow-lg');
+                navbar.classList.add('bg-transparent', 'py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // 2. Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            const icon = mobileBtn.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')){
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // 3. Fade-Up Animations Observer
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => scrollObserver.observe(el));
+
+        // 4. Interactive Scroll Timeline Logic
+        const timelineNodes = document.querySelectorAll('.timeline-node');
+        const timelineTexts = document.querySelectorAll('.timeline-text');
+        
+        window.addEventListener('scroll', () => {
+            let windowHeight = window.innerHeight;
+            
+            timelineNodes.forEach((node, index) => {
+                let rect = node.getBoundingClientRect();
+                // When node is in the middle of the screen
+                if (rect.top < windowHeight * 0.7 && rect.bottom > 0) {
+                    node.classList.add('active');
+                } else {
+                    node.classList.remove('active');
+                }
+            });
+        });
+
+        // 5. Facility Gallery Carousel Logic
+        const track = document.getElementById('gallery-track');
+        const prevBtns = [document.getElementById('gal-prev'), document.getElementById('gal-prev-mob')];
+        const nextBtns = [document.getElementById('gal-next'), document.getElementById('gal-next-mob')];
+        let currentIndex = 0;
+        const totalSlides = 3;
+
+        function updateSlider() {
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        nextBtns.forEach(btn => {
+            if(btn) {
+                btn.addEventListener('click', () => {
+                    currentIndex = (currentIndex + 1) % totalSlides;
+                    updateSlider();
+                });
+            }
+        });
+
+        prevBtns.forEach(btn => {
+            if(btn) {
+                btn.addEventListener('click', () => {
+                    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                    updateSlider();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

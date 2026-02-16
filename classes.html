@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes | FITNEX Arena</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fitnex: {
+                            orange: '#FF5722',     
+                            orangeHover: '#E64A19',
+                            navy: '#0F172A',       
+                            slate: '#1E293B',      
+                            light: '#F8FAFC',      
+                            gray: '#94A3B8'        
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Montserrat"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 10px 30px -5px rgba(15, 23, 42, 0.08)',
+                        'neon': '0 0 20px rgba(255, 87, 34, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F8FAFC; color: #1E293B; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; text-transform: uppercase; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #FF5722; border-radius: 4px; }
+
+        /* Dynamic Shapes */
+        .slant-bottom { clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+        .slant-top { clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%); }
+        
+        /* Image Overlays */
+        .hero-overlay { background: linear-gradient(90deg, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0.4) 100%); }
+        
+        /* Fade Animations */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* Filter Active States */
+        .filter-btn.active { background-color: #FF5722; color: white; border-color: #FF5722; }
+
+        /* Modal Animation */
+        #booking-modal { transition: opacity 0.3s ease, visibility 0.3s ease; }
+        #booking-modal.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        #booking-modal.flex { opacity: 1; visibility: visible; pointer-events: auto; }
+
+        /* Toast */
+        #toast { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease; transform: translateY(100%); opacity: 0; }
+        #toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Accordion transition */
+        .accordion-content { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; }
+        .accordion-content.open { max-height: 250px; opacity: 1; }
+    </style>
+</head>
+<body class="selection:bg-fitnex-orange selection:text-white">
+
+    <div id="preloader" class="fixed inset-0 z-[100] bg-fitnex-navy flex flex-col items-center justify-center transition-opacity duration-500">
+        <div class="relative w-20 h-20 flex items-center justify-center mb-4">
+            <div class="absolute inset-0 border-4 border-t-fitnex-orange border-fitnex-slate rounded-full animate-spin"></div>
+            <i class="fa-solid fa-bolt text-3xl text-fitnex-orange animate-pulse"></i>
+        </div>
+        <h2 class="text-3xl font-heading text-white tracking-wider">FITNEX <span class="text-fitnex-orange">ARENA</span></h2>
+        <p class="text-fitnex-gray text-sm mt-2 font-body font-medium uppercase tracking-widest">Loading Classes...</p>
+    </div>
+
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent py-4 border-b border-white/10 text-white">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-heading font-black tracking-tight flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-fitnex-orange"></i>
+                FITNEX<span class="text-fitnex-orange">.</span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 font-heading tracking-wide text-sm">
+                <li><a href="index.html" class="hover:text-fitnex-orange transition-colors">HOME</a></li>
+                <li><a href="about.html" class="hover:text-fitnex-orange transition-colors">ABOUT</a></li>
+                <li><a href="classes.html" class="text-fitnex-orange">CLASSES</a></li>
+                <li><a href="trainers.html" class="hover:text-fitnex-orange transition-colors">COACHES</a></li>
+                <li><a href="schedule.html" class="hover:text-fitnex-orange transition-colors">SCHEDULE</a></li>
+                <li><a href="memberships.html" class="hover:text-fitnex-orange transition-colors">PRICING</a></li>
+                <li><a href="tools.html" class="hover:text-fitnex-orange transition-colors">TOOLS</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block bg-fitnex-orange text-white font-heading px-6 py-2.5 text-sm font-bold rounded-full hover:bg-fitnex-orangeHover transition-all shadow-neon transform hover:-translate-y-1">
+                    JOIN THE ARENA
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-2xl hover:text-fitnex-orange transition">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-fitnex-navy border-b border-fitnex-slate flex-col items-center py-6 gap-4 font-heading text-lg shadow-2xl">
+            <a href="index.html" class="hover:text-fitnex-orange">HOME</a>
+            <a href="about.html" class="hover:text-fitnex-orange">ABOUT</a>
+            <a href="classes.html" class="text-fitnex-orange">CLASSES</a>
+            <a href="trainers.html" class="hover:text-fitnex-orange">COACHES</a>
+            <a href="schedule.html" class="hover:text-fitnex-orange">SCHEDULE</a>
+            <a href="memberships.html" class="hover:text-fitnex-orange">PRICING</a>
+            <a href="tools.html" class="hover:text-fitnex-orange">TOOLS</a>
+            <a href="contact.html" class="bg-fitnex-orange text-white px-8 py-3 rounded-full mt-2 text-sm">JOIN NOW</a>
+        </div>
+    </nav>
+
+    <header class="relative min-h-[60vh] flex items-center pt-20 slant-bottom overflow-hidden bg-fitnex-navy">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=2070" alt="Group Training" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative z-10 w-full max-w-4xl mx-auto px-6 text-center pb-12 fade-up">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-1.5 rounded-full text-xs font-heading tracking-widest mb-6 text-white">
+                <i class="fa-solid fa-users text-fitnex-orange"></i> GROUP PROTOCOLS
+            </div>
+            <h1 class="text-5xl md:text-7xl font-heading font-black leading-[1.1] mb-6 text-white">
+                THE TRAINING <br><span class="text-fitnex-orange">GROUND.</span>
+            </h1>
+            <p class="text-fitnex-gray font-body text-lg max-w-2xl mx-auto leading-relaxed">
+                Find your squad. From high-octane metabolic conditioning to heavy functional strength, our group classes are designed to push you further than you'd ever go alone.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-8 bg-white shadow-sm sticky top-[72px] z-40">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center gap-3">
+            <button onclick="filterClasses('all')" class="filter-btn active border border-gray-300 text-fitnex-slate px-6 py-2.5 rounded-full font-heading text-xs font-bold tracking-widest hover:border-fitnex-orange transition-colors">ALL CLASSES</button>
+            <button onclick="filterClasses('strength')" class="filter-btn border border-gray-300 text-fitnex-slate px-6 py-2.5 rounded-full font-heading text-xs font-bold tracking-widest hover:border-fitnex-orange transition-colors">STRENGTH</button>
+            <button onclick="filterClasses('cardio')" class="filter-btn border border-gray-300 text-fitnex-slate px-6 py-2.5 rounded-full font-heading text-xs font-bold tracking-widest hover:border-fitnex-orange transition-colors">HIIT & CARDIO</button>
+            <button onclick="filterClasses('recovery')" class="filter-btn border border-gray-300 text-fitnex-slate px-6 py-2.5 rounded-full font-heading text-xs font-bold tracking-widest hover:border-fitnex-orange transition-colors">RECOVERY</button>
+        </div>
+    </section>
+
+    <section class="py-20 bg-fitnex-light min-h-[600px]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="class-grid">
+                </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-fitnex-navy slant-top slant-bottom text-white relative my-12">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/circuit-board.png')]"></div>
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center relative z-10 py-12">
+            <div class="fade-up relative">
+                <div class="absolute -inset-4 bg-fitnex-orange transform rotate-2 rounded-3xl -z-10"></div>
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800" alt="Arena Burn" class="w-full h-auto rounded-3xl relative z-10 border-4 border-fitnex-navy">
+            </div>
+            <div class="fade-up" style="transition-delay: 0.2s;">
+                <div class="inline-flex items-center gap-2 bg-fitnex-orange/20 text-fitnex-orange px-4 py-1.5 rounded-full text-xs font-heading font-bold tracking-widest mb-6">
+                    <i class="fa-solid fa-fire"></i> SIGNATURE PROTOCOL
+                </div>
+                <h2 class="text-4xl md:text-5xl font-heading font-black mb-6">ARENA <span class="text-fitnex-orange">BURN</span></h2>
+                <p class="text-fitnex-gray font-body text-lg mb-8 leading-relaxed">
+                    Our flagship 45-minute metabolic conditioning class. Using heart-rate telemetry shown on the studio screens, you will push into the red zone using assault bikes, kettlebells, and plyometrics.
+                </p>
+                <div class="grid grid-cols-2 gap-6 mb-8 border-t border-fitnex-slate pt-8">
+                    <div>
+                        <h4 class="font-heading font-bold text-2xl text-white mb-1">800+</h4>
+                        <p class="font-body text-sm text-fitnex-gray">Calories Burned</p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-2xl text-white mb-1">EPOC</h4>
+                        <p class="font-body text-sm text-fitnex-gray">24hr Afterburn</p>
+                    </div>
+                </div>
+                <a href="schedule.html" class="inline-block bg-fitnex-orange text-white font-heading px-8 py-4 rounded-full font-bold hover:bg-fitnex-orangeHover shadow-neon transition-all">
+                    VIEW BURN SCHEDULE
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h3 class="text-fitnex-orange font-heading tracking-widest text-sm mb-2">KNOW YOUR LIMITS</h3>
+            <h2 class="text-3xl md:text-4xl font-heading font-black text-fitnex-navy mb-16 fade-up">INTENSITY <span class="text-transparent bg-clip-text bg-gradient-to-r from-fitnex-orange to-yellow-400">INDEX</span></h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 border border-gray-100 rounded-3xl bg-fitnex-light fade-up">
+                    <div class="flex justify-center text-fitnex-orange text-2xl mb-4 gap-1">
+                        <i class="fa-solid fa-bolt"></i>
+                        <i class="fa-solid fa-bolt text-gray-300"></i>
+                        <i class="fa-solid fa-bolt text-gray-300"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-fitnex-navy mb-3">Level 1: Foundation</h4>
+                    <p class="font-body text-sm text-fitnex-slate leading-relaxed">Perfect for beginners. Focuses on proper form, mobility, and building a base level of cardiovascular endurance. Low impact.</p>
+                </div>
+                <div class="p-8 border border-fitnex-orange shadow-neon rounded-3xl bg-white transform md:-translate-y-4 fade-up" style="transition-delay: 0.1s;">
+                    <div class="flex justify-center text-fitnex-orange text-2xl mb-4 gap-1">
+                        <i class="fa-solid fa-bolt"></i>
+                        <i class="fa-solid fa-bolt"></i>
+                        <i class="fa-solid fa-bolt text-gray-300"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-fitnex-navy mb-3">Level 2: Push</h4>
+                    <p class="font-body text-sm text-fitnex-slate leading-relaxed">For intermediate athletes. High sweat, moderate to heavy weights. You will be breathless and your muscles will burn.</p>
+                </div>
+                <div class="p-8 border border-red-500 rounded-3xl bg-red-50 fade-up" style="transition-delay: 0.2s;">
+                    <div class="flex justify-center text-red-500 text-2xl mb-4 gap-1">
+                        <i class="fa-solid fa-bolt"></i>
+                        <i class="fa-solid fa-bolt"></i>
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-xl text-red-700 mb-3">Level 3: Elite</h4>
+                    <p class="font-body text-sm text-red-900/80 leading-relaxed">Advanced members only. Extreme heart rates, heavy compound lifts, and complex functional movements. Not for the faint-hearted.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-fitnex-light border-y border-gray-200">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-3xl font-heading font-black text-fitnex-navy mb-12 text-center fade-up">FIRST TIME IN <span class="text-fitnex-orange">THE ARENA?</span></h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm fade-up">
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center text-xl mb-4">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-lg text-fitnex-navy mb-2">Arrive 15 Mins Early</h4>
+                    <p class="font-body text-sm text-fitnex-gray">Dhaka traffic is unpredictable. Arrive early to scan your app, store your gear in the smart lockers, and get set up. Doors lock exactly at start time.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-sm fade-up" style="transition-delay: 0.1s;">
+                    <div class="w-12 h-12 bg-orange-50 text-fitnex-orange rounded-full flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-bottle-water"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-lg text-fitnex-navy mb-2">Bring a Towel & Water</h4>
+                    <p class="font-body text-sm text-fitnex-gray">Hygiene is rule #1. Wipe down your station after use. We provide filtered water stations, just bring your shaker or bottle.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm fade-up" style="transition-delay: 0.2s;">
+                    <div class="w-12 h-12 bg-green-50 text-green-600 rounded-full flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-shoe-prints"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-lg text-fitnex-navy mb-2">Indoor Shoes Only</h4>
+                    <p class="font-body text-sm text-fitnex-gray">To keep our turf and platforms pristine, please bring a clean pair of indoor training shoes to change into.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm fade-up" style="transition-delay: 0.3s;">
+                    <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-lg text-fitnex-navy mb-2">Digital Check-in</h4>
+                    <p class="font-body text-sm text-fitnex-gray">Make sure your Fitnex App is downloaded and your barcode is ready. You will need it to claim your reserved spot in class.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-3xl font-heading font-black text-fitnex-navy mb-12 text-center fade-up">CLASS <span class="text-fitnex-orange">FAQ</span></h2>
+            
+            <div class="space-y-4 fade-up">
+                <div class="border border-gray-200 rounded-2xl bg-fitnex-light">
+                    <button class="accordion-btn w-full px-6 py-5 flex justify-between items-center hover:text-fitnex-orange transition-colors focus:outline-none text-left">
+                        <span class="font-heading font-bold text-fitnex-navy">Are classes included in the standard membership?</span>
+                        <i class="fa-solid fa-plus text-fitnex-orange transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-fitnex-gray pb-5 font-body text-sm leading-relaxed border-t border-gray-200 pt-4">
+                            Group classes (except introductory Yoga) require the ARENA PRO membership. If you are on the Standard plan, you can purchase drop-in class credits via the app.
+                        </p>
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-2xl bg-fitnex-light">
+                    <button class="accordion-btn w-full px-6 py-5 flex justify-between items-center hover:text-fitnex-orange transition-colors focus:outline-none text-left">
+                        <span class="font-heading font-bold text-fitnex-navy">How far in advance can I book?</span>
+                        <i class="fa-solid fa-plus text-fitnex-orange transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-fitnex-gray pb-5 font-body text-sm leading-relaxed border-t border-gray-200 pt-4">
+                            Members can book spots up to 48 hours in advance through the Fitnex App. Classes in Mirpur and Uttara fill up fast during evening peak hours, so early booking is highly recommended.
+                        </p>
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-2xl bg-fitnex-light">
+                    <button class="accordion-btn w-full px-6 py-5 flex justify-between items-center hover:text-fitnex-orange transition-colors focus:outline-none text-left">
+                        <span class="font-heading font-bold text-fitnex-navy">What happens if I miss a booked class?</span>
+                        <i class="fa-solid fa-plus text-fitnex-orange transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-fitnex-gray pb-5 font-body text-sm leading-relaxed border-t border-gray-200 pt-4">
+                            We have a strict "No Show" policy. You must cancel via the app at least 2 hours prior. Three no-shows in a month will result in a 7-day restriction on class bookings to ensure fairness to other members.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-fitnex-navy text-center text-white">
+        <div class="max-w-2xl mx-auto px-6 fade-up">
+            <h2 class="text-4xl font-heading font-black mb-6">PLAN YOUR <span class="text-fitnex-orange">ATTACK.</span></h2>
+            <p class="font-body text-fitnex-gray mb-8">View the full weekly timetable for both Mirpur and Uttara branches.</p>
+            <a href="schedule.html" class="bg-transparent border-2 border-fitnex-orange text-fitnex-orange font-heading px-10 py-4 rounded-full font-bold hover:bg-fitnex-orange hover:text-white transition-all shadow-neon text-lg">
+                VIEW FULL TIMETABLE
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-fitnex-navy pt-20 pb-10 text-white border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="index.html" class="text-3xl font-heading font-black tracking-tight flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-bolt text-fitnex-orange"></i>
+                    FITNEX<span class="text-fitnex-orange">.</span>
+                </a>
+                <p class="text-fitnex-gray font-body text-sm leading-relaxed mb-6">
+                    Redefining fitness in Bangladesh with technology, community, and expert coaching. Stop guessing, start tracking.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-fitnex-slate flex items-center justify-center hover:bg-fitnex-orange transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-fitnex-slate flex items-center justify-center hover:bg-fitnex-orange transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-fitnex-slate flex items-center justify-center hover:bg-fitnex-orange transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-lg mb-6">QUICK LINKS</h4>
+                <ul class="space-y-3 font-body text-sm text-fitnex-gray">
+                    <li><a href="about.html" class="hover:text-fitnex-orange transition">About Arena</a></li>
+                    <li><a href="classes.html" class="text-fitnex-orange transition">Group Classes</a></li>
+                    <li><a href="trainers.html" class="hover:text-fitnex-orange transition">Find a Coach</a></li>
+                    <li><a href="memberships.html" class="hover:text-fitnex-orange transition">Pricing Plans</a></li>
+                    <li><a href="tools.html" class="hover:text-fitnex-orange transition">Fitness Calculators</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-lg mb-6">OUR BRANCHES</h4>
+                <ul class="space-y-4 font-body text-sm text-fitnex-gray">
+                    <li>
+                        <strong class="text-white block mb-1">Mirpur 10 Branch</strong>
+                        Level 3, Fitnex Tower, Section 10<br>Dhaka 1216
+                    </li>
+                    <li>
+                        <strong class="text-white block mb-1">Uttara Branch</strong>
+                        Sector 11, Sonargaon Janapath<br>Dhaka 1230
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-lg mb-6">CONTACT US</h4>
+                <ul class="space-y-4 font-body text-sm text-fitnex-gray">
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-fitnex-orange"></i>
+                        <span>+880 1711 000000</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-fitnex-orange"></i>
+                        <span>hello@fitnex.com.bd</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-clock text-fitnex-orange mt-1"></i>
+                        <span>Sat - Thu: 6 AM - 11 PM<br>Fri: 8 AM - 10 PM</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="font-body text-xs text-fitnex-gray">&copy; 2026 FITNEX Arena Bangladesh. All rights reserved.</p>
+            <div class="flex gap-4 font-body text-xs text-fitnex-gray">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="booking-modal" class="hidden fixed inset-0 z-[60] bg-fitnex-navy/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-fitnex-orange z-20 text-3xl transition-colors"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="md:w-5/12 relative h-48 md:h-auto">
+                <img id="modal-img" src="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-fitnex-navy to-transparent md:bg-gradient-to-r md:from-transparent md:to-white"></div>
+                <div class="absolute bottom-4 left-4">
+                    <span id="modal-badge" class="bg-fitnex-orange text-white text-xs font-bold px-3 py-1 rounded-full font-heading">CATEGORY</span>
+                </div>
+            </div>
+            
+            <div class="md:w-7/12 p-8 md:p-10 overflow-y-auto">
+                <h3 id="modal-title" class="text-3xl font-heading font-black text-fitnex-navy mb-2 uppercase">Class Title</h3>
+                
+                <div class="flex gap-4 text-sm font-body text-fitnex-gray mb-4 border-b border-gray-100 pb-4">
+                    <span id="modal-duration"><i class="fa-regular fa-clock text-fitnex-orange mr-1"></i> 60 Min</span>
+                    <span id="modal-cals"><i class="fa-solid fa-fire text-fitnex-orange mr-1"></i> Calories</span>
+                    <span id="modal-level"><i class="fa-solid fa-bolt text-fitnex-orange mr-1"></i> Level</span>
+                </div>
+                
+                <p id="modal-desc" class="text-fitnex-slate font-body text-sm mb-8 leading-relaxed">Description goes here.</p>
+                
+                <h4 class="font-heading font-bold text-lg text-fitnex-navy mb-4">RESERVE YOUR SPOT</h4>
+                <form id="booking-form" onsubmit="handleBooking(event)" class="space-y-4">
+                    <input type="hidden" id="modal-class-input">
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-body text-xs font-bold text-fitnex-gray mb-1 uppercase">Full Name</label>
+                            <input type="text" required class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-body focus:border-fitnex-orange focus:ring-1 focus:ring-fitnex-orange outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block font-body text-xs font-bold text-fitnex-gray mb-1 uppercase">Member ID / Phone</label>
+                            <input type="text" required class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-body focus:border-fitnex-orange focus:ring-1 focus:ring-fitnex-orange outline-none transition">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-body text-xs font-bold text-fitnex-gray mb-1 uppercase">Branch</label>
+                            <select required class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-body focus:border-fitnex-orange focus:ring-1 focus:ring-fitnex-orange outline-none transition cursor-pointer">
+                                <option>Mirpur 10</option>
+                                <option>Uttara Sector 11</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-body text-xs font-bold text-fitnex-gray mb-1 uppercase">Date</label>
+                            <select required class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 font-body focus:border-fitnex-orange focus:ring-1 focus:ring-fitnex-orange outline-none transition cursor-pointer">
+                                <option>Today</option>
+                                <option>Tomorrow</option>
+                                <option>Day After Tomorrow</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-fitnex-navy text-white font-heading font-bold py-4 rounded-xl hover:bg-fitnex-slate transition-colors mt-4 text-lg">
+                        CONFIRM RESERVATION
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 bg-fitnex-orange text-white px-6 py-4 rounded-2xl font-heading font-bold z-[70] shadow-neon flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-2xl"></i>
+        <span>SPOT RESERVED! CHECK YOUR APP.</span>
+    </div>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                setTimeout(() => preloader.style.display = 'none', 500);
+            }, 800);
+        });
+
+        // Sticky Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-fitnex-navy', 'shadow-lg');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('bg-fitnex-navy', 'shadow-lg');
+                navbar.classList.add('bg-transparent', 'py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            const icon = mobileBtn.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')){
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // Fade-Up Animations Observer
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => scrollObserver.observe(el));
+
+        // Data Array for Classes
+        const classesData = [
+            {
+                id: 1,
+                title: "ARENA BURN",
+                category: "cardio",
+                level: "L2 Push",
+                duration: "45 Min",
+                cals: "800 Kcal",
+                desc: "Our flagship metabolic conditioning class. Using heart-rate telemetry, you will push into the red zone using assault bikes, kettlebells, and plyometrics. High sweat, extreme calorie burn.",
+                img: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=800",
+                badge: "HIIT & CARDIO",
+                color: "bg-red-500"
+            },
+            {
+                id: 2,
+                title: "IRON FOUNDATIONS",
+                category: "strength",
+                level: "L1 Foundation",
+                duration: "60 Min",
+                cals: "400 Kcal",
+                desc: "Master the big three compound lifts: Squat, Bench, and Deadlift. Focuses on form correction, breathing techniques, and raw strength building under expert supervision.",
+                img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800",
+                badge: "STRENGTH",
+                color: "bg-blue-500"
+            },
+            {
+                id: 3,
+                title: "FLEX FLOW YOGA",
+                category: "recovery",
+                level: "L1 Foundation",
+                duration: "50 Min",
+                cals: "250 Kcal",
+                desc: "Active recovery focused on mobility, core stability, and relieving stress from desk-bound jobs. A perfect cooldown session to prevent injury and increase flexibility.",
+                img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=800",
+                badge: "RECOVERY",
+                color: "bg-green-500"
+            },
+            {
+                id: 4,
+                title: "HYPERTROPHY X",
+                category: "strength",
+                level: "L2 Push",
+                duration: "60 Min",
+                cals: "500 Kcal",
+                desc: "Classic bodybuilding principles modernized. Focuses on time under tension and isolation movements to build aesthetic muscle mass and symmetry.",
+                img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=800",
+                badge: "STRENGTH",
+                color: "bg-blue-500"
+            },
+            {
+                id: 5,
+                title: "KINETIC SPIN",
+                category: "cardio",
+                level: "L2 Push",
+                duration: "45 Min",
+                cals: "600 Kcal",
+                desc: "High-energy indoor cycling combined with dynamic lighting and heavy bass drops. Low impact on joints, massive impact on cardiovascular endurance.",
+                img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800",
+                badge: "HIIT & CARDIO",
+                color: "bg-red-500"
+            },
+            {
+                id: 6,
+                title: "OLYMPIC POWER",
+                category: "strength",
+                level: "L3 Elite",
+                duration: "60 Min",
+                cals: "550 Kcal",
+                desc: "Advanced lifters only. Technical mastery of the Snatch and Clean & Jerk on our Eleiko platforms. Develop explosive power and athletic agility.",
+                img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800",
+                badge: "STRENGTH",
+                color: "bg-blue-500"
+            }
+        ];
+
+        // Render Classes to Grid
+        const grid = document.getElementById('class-grid');
+        
+        function renderGrid(data) {
+            grid.innerHTML = '';
+            data.forEach((cls, index) => {
+                const html = `
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-card transition-all group fade-up visible" style="animation-delay: ${index * 0.1}s">
+                        <div class="h-60 overflow-hidden relative cursor-pointer" onclick="openModal(${cls.id})">
+                            <img src="${cls.img}" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-fitnex-navy/20 group-hover:bg-transparent transition-colors"></div>
+                            <div class="absolute top-4 left-4 ${cls.color} text-white text-xs font-bold px-3 py-1 rounded-full font-heading shadow-md">${cls.badge}</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-heading font-black text-fitnex-navy mb-2 uppercase">${cls.title}</h3>
+                            <div class="flex gap-4 mb-4 border-b border-gray-100 pb-4">
+                                <span class="font-body text-xs font-bold text-fitnex-gray"><i class="fa-regular fa-clock text-fitnex-orange mr-1"></i> ${cls.duration}</span>
+                                <span class="font-body text-xs font-bold text-fitnex-gray"><i class="fa-solid fa-bolt text-fitnex-orange mr-1"></i> ${cls.level.split(' ')[0]}</span>
+                            </div>
+                            <button onclick="openModal(${cls.id})" class="w-full bg-fitnex-light border border-gray-200 text-fitnex-navy font-heading font-bold py-3 rounded-xl hover:bg-fitnex-navy hover:text-white transition-colors">
+                                VIEW & BOOK
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += html;
+            });
+        }
+        
+        // Initial Render
+        renderGrid(classesData);
+
+        // Filter Logic
+        function filterClasses(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            let filteredData = classesData;
+            if (category !== 'all') {
+                filteredData = classesData.filter(c => c.category === category);
+            }
+            
+            grid.style.opacity = 0;
+            setTimeout(() => {
+                renderGrid(filteredData);
+                grid.style.opacity = 1;
+            }, 300);
+            grid.style.transition = "opacity 0.3s";
+        }
+
+        // Modal Logic
+        function openModal(id) {
+            const cls = classesData.find(c => c.id === id);
+            
+            document.getElementById('modal-img').src = cls.img;
+            document.getElementById('modal-badge').innerText = cls.badge;
+            document.getElementById('modal-title').innerText = cls.title;
+            document.getElementById('modal-duration').innerHTML = `<i class="fa-regular fa-clock text-fitnex-orange mr-1"></i> ${cls.duration}`;
+            document.getElementById('modal-cals').innerHTML = `<i class="fa-solid fa-fire text-fitnex-orange mr-1"></i> ${cls.cals}`;
+            document.getElementById('modal-level').innerHTML = `<i class="fa-solid fa-bolt text-fitnex-orange mr-1"></i> ${cls.level}`;
+            document.getElementById('modal-desc').innerText = cls.desc;
+            document.getElementById('modal-class-input').value = cls.title; 
+            
+            document.getElementById('booking-modal').classList.remove('hidden');
+            document.getElementById('booking-modal').classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.getElementById('booking-modal').classList.remove('flex');
+            document.body.style.overflow = 'auto'; 
+        }
+
+        // Booking Form & Toast Logic
+        function handleBooking(e) {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch animate-spin mr-2"></i> PROCESSING...`;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            
+            setTimeout(() => {
+                e.target.reset();
+                btn.innerText = originalText;
+                btn.classList.remove('opacity-80', 'cursor-not-allowed');
+                
+                closeModal();
+                
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 4000);
+                
+            }, 1500);
+        }
+
+        // FAQ Accordion
+        const accordionBtns = document.querySelectorAll('.accordion-btn');
+        accordionBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                accordionBtns.forEach(otherBtn => {
+                    if (otherBtn !== btn) {
+                        otherBtn.nextElementSibling.classList.remove('open');
+                        otherBtn.querySelector('i').classList.remove('fa-minus');
+                        otherBtn.querySelector('i').classList.add('fa-plus');
+                    }
+                });
+
+                content.classList.toggle('open');
+                if (content.classList.contains('open')) {
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus');
+                } else {
+                    icon.classList.remove('fa-minus');
+                    icon.classList.add('fa-plus');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

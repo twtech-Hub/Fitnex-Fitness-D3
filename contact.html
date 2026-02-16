@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | FITNEX Arena</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fitnex: {
+                            orange: '#FF5722',
+                            orangeHover: '#E64A19',
+                            navy: '#0F172A',
+                            slate: '#1E293B',
+                            light: '#F8FAFC',
+                            gray: '#94A3B8'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Montserrat"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 10px 30px -5px rgba(15, 23, 42, 0.08)',
+                        'neon': '0 0 20px rgba(255, 87, 34, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F8FAFC; color: #1E293B; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; text-transform: uppercase; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #FF5722; border-radius: 4px; }
+
+        /* Dynamic Shapes */
+        .slant-bottom { clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+        .slant-top { clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%); }
+        
+        /* Image Overlays */
+        .hero-overlay { background: linear-gradient(90deg, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0.4) 100%); }
+        
+        /* Fade Animations */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* Branch Tab Active States */
+        .branch-tab.active { background-color: #0F172A; color: white; border-color: #0F172A; }
+
+        /* Accordion transition */
+        .accordion-content { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; }
+        .accordion-content.open { max-height: 250px; opacity: 1; }
+
+        /* Toast */
+        #toast { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease; transform: translateY(100%); opacity: 0; }
+        #toast.show { transform: translateY(0); opacity: 1; }
+    </style>
+</head>
+<body class="selection:bg-fitnex-orange selection:text-white relative">
+
+    <div id="preloader" class="fixed inset-0 z-[100] bg-fitnex-navy flex flex-col items-center justify-center transition-opacity duration-500">
+        <div class="relative w-20 h-20 flex items-center justify-center mb-4">
+            <div class="absolute inset-0 border-4 border-t-fitnex-orange border-fitnex-slate rounded-full animate-spin"></div>
+            <i class="fa-solid fa-bolt text-3xl text-fitnex-orange animate-pulse"></i>
+        </div>
+        <h2 class="text-3xl font-heading text-white tracking-wider">FITNEX <span class="text-fitnex-orange">ARENA</span></h2>
+        <p class="text-fitnex-gray text-sm mt-2 font-body font-medium uppercase tracking-widest">Establishing Connection...</p>
+    </div>
+
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent py-4 border-b border-white/10 text-white">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-heading font-black tracking-tight flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-fitnex-orange"></i>
+                FITNEX<span class="text-fitnex-orange">.</span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 font-heading tracking-wide text-sm">
+                <li><a href="index.html" class="hover:text-fitnex-orange transition-colors">HOME</a></li>
+                <li><a href="about.html" class="hover:text-fitnex-orange transition-colors">ABOUT</a></li>
+                <li><a href="classes.html" class="hover:text-fitnex-orange transition-colors">CLASSES</a></li>
+                <li><a href="trainers.html" class="hover:text-fitnex-orange transition-colors">COACHES</a></li>
+                <li><a href="schedule.html" class="hover:text-fitnex-orange transition-colors">SCHEDULE</a></li>
+                <li><a href="memberships.html" class="hover:text-fitnex-orange transition-colors">PRICING</a></li>
+                <li><a href="tools.html" class="hover:text-fitnex-orange transition-colors">TOOLS</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block bg-white text-fitnex-navy font-heading px-6 py-2.5 text-sm font-bold rounded-full hover:bg-gray-100 transition-all shadow-md transform hover:-translate-y-1">
+                    CONTACT US
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-2xl hover:text-fitnex-orange transition">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-fitnex-navy border-b border-fitnex-slate flex-col items-center py-6 gap-4 font-heading text-lg shadow-2xl">
+            <a href="index.html" class="hover:text-fitnex-orange">HOME</a>
+            <a href="about.html" class="hover:text-fitnex-orange">ABOUT</a>
+            <a href="classes.html" class="hover:text-fitnex-orange">CLASSES</a>
+            <a href="trainers.html" class="hover:text-fitnex-orange">COACHES</a>
+            <a href="schedule.html" class="hover:text-fitnex-orange">SCHEDULE</a>
+            <a href="memberships.html" class="hover:text-fitnex-orange">PRICING</a>
+            <a href="tools.html" class="hover:text-fitnex-orange">TOOLS</a>
+            <a href="contact.html" class="text-fitnex-orange">CONTACT US</a>
+        </div>
+    </nav>
+
+    <header class="relative min-h-[60vh] flex items-center pt-20 slant-bottom overflow-hidden bg-fitnex-navy">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070" alt="Gym Reception" class="w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative z-10 w-full max-w-4xl mx-auto px-6 text-center pb-12 fade-up">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-1.5 rounded-full text-xs font-heading tracking-widest mb-6 text-white">
+                <i class="fa-solid fa-headset text-fitnex-orange"></i> SUPPORT COMMAND
+            </div>
+            <h1 class="text-5xl md:text-7xl font-heading font-black leading-[1.1] mb-6 text-white">
+                GET IN <span class="text-fitnex-orange">TOUCH.</span>
+            </h1>
+            <p class="text-fitnex-gray font-body text-lg max-w-2xl mx-auto leading-relaxed">
+                Whether you have a question about our tech, want to tour the facility, or need to discuss a corporate plan, our team is ready.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-16 bg-white relative z-20 -mt-10 max-w-6xl mx-auto rounded-3xl shadow-card mx-6 fade-up">
+        <div class="grid md:grid-cols-3 gap-8 px-8 text-center divide-y md:divide-y-0 md:divide-x divide-gray-100">
+            <div class="py-4 md:py-0 group">
+                <div class="w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <h3 class="font-heading font-bold text-lg text-fitnex-navy mb-2">Call Us</h3>
+                <p class="font-body text-sm text-fitnex-gray mb-3">Available 6:00 AM - 11:00 PM</p>
+                <a href="tel:+8801711000000" class="font-heading font-black text-fitnex-orange text-lg hover:underline">+880 1711 000000</a>
+            </div>
+            <div class="py-4 md:py-0 group" style="transition-delay: 0.1s;">
+                <div class="w-16 h-16 rounded-full bg-orange-50 text-fitnex-orange flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-fitnex-orange group-hover:text-white transition-colors">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+                <h3 class="font-heading font-bold text-lg text-fitnex-navy mb-2">Email Support</h3>
+                <p class="font-body text-sm text-fitnex-gray mb-3">Replies within 12 hours</p>
+                <a href="mailto:hello@fitnex.com.bd" class="font-heading font-black text-fitnex-navy text-lg hover:text-fitnex-orange transition-colors">hello@fitnex.com.bd</a>
+            </div>
+            <div class="py-4 md:py-0 group" style="transition-delay: 0.2s;">
+                <div class="w-16 h-16 rounded-full bg-green-50 text-green-600 flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <h3 class="font-heading font-bold text-lg text-fitnex-navy mb-2">Walk In</h3>
+                <p class="font-body text-sm text-fitnex-gray mb-3">No appointment needed for tours</p>
+                <a href="#locations" class="font-heading font-black text-fitnex-navy text-lg hover:text-fitnex-orange transition-colors">View Branches</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="locations" class="pt-24 bg-fitnex-light">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-fitnex-orange font-heading tracking-widest text-sm mb-2 fade-up">FIND YOUR ARENA</h3>
+            <h2 class="text-4xl md:text-5xl font-heading font-black text-fitnex-navy mb-12 fade-up">OUR <span class="text-fitnex-orange">LOCATIONS</span></h2>
+            
+            <div class="flex justify-center mb-12 fade-up">
+                <div class="bg-white p-1.5 rounded-full border border-gray-200 shadow-sm inline-flex">
+                    <button onclick="switchLocation('mirpur')" id="btn-mirpur" class="branch-tab active px-8 py-3 rounded-full font-heading font-bold text-sm tracking-widest transition-all">MIRPUR HQ</button>
+                    <button onclick="switchLocation('uttara')" id="btn-uttara" class="branch-tab text-fitnex-gray px-8 py-3 rounded-full font-heading font-bold text-sm tracking-widest transition-all hover:text-fitnex-navy">UTTARA SEC 11</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pb-24 bg-fitnex-light border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6" id="location-content">
+            </div>
+    </section>
+
+    <section class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute right-0 top-1/2 transform -translate-y-1/2 w-96 h-96 bg-fitnex-orange/10 rounded-full blur-[100px] z-0 pointer-events-none"></div>
+        <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center relative z-10">
+            <div class="fade-up">
+                <h3 class="text-fitnex-orange font-heading tracking-widest text-sm mb-2">SEND A MESSAGE</h3>
+                <h2 class="text-4xl font-heading font-black text-fitnex-navy mb-6">HOW CAN WE <br><span class="text-fitnex-orange">HELP YOU?</span></h2>
+                <p class="font-body text-fitnex-slate leading-relaxed mb-8">
+                    Fill out the form with your details and inquiry. Whether it's regarding membership pauses, trainer feedback, or app issues, our support team will resolve it promptly.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 bg-fitnex-light p-4 rounded-xl border border-gray-100">
+                        <i class="fa-solid fa-bolt text-fitnex-orange text-xl"></i>
+                        <p class="font-body text-sm font-bold text-fitnex-navy">Fast Response Time (Under 12 Hrs)</p>
+                    </div>
+                    <div class="flex items-center gap-4 bg-fitnex-light p-4 rounded-xl border border-gray-100">
+                        <i class="fa-solid fa-user-shield text-fitnex-orange text-xl"></i>
+                        <p class="font-body text-sm font-bold text-fitnex-navy">Data Privacy Guaranteed</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow-card border border-gray-100 fade-up relative">
+                
+                <div id="form-loader" class="hidden absolute inset-0 bg-white/90 backdrop-blur-sm z-20 flex flex-col items-center justify-center rounded-3xl">
+                    <div class="w-12 h-12 border-4 border-t-fitnex-orange border-gray-200 rounded-full animate-spin mb-4"></div>
+                    <p class="font-heading font-bold text-fitnex-navy">TRANSMITTING...</p>
+                </div>
+
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block font-body text-xs font-bold text-fitnex-gray mb-1 uppercase">Full Name</label>
+                            <input type="text" required class="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 font-body text-fitnex-navy focus:border-fitnex-orange focus:ring-1 focus:ring-fitnex-orange outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block font-body text-xs font-bold text-fitnex-gray mb-1 uppercase">Phone Number</label>
+                            <input type="tel" required class="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 font-body text-fitnex-navy focus:border-fitnex-orange focus:ring-1 focus:ring-fitnex-orange outline-none transition">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block font-body text-xs font-bold text-fitnex-gray mb-1 uppercase">Subject</label>
+                        <select required class="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 font-body text-fitnex-navy focus:border-fitnex-orange focus:ring-1 focus:ring-fitnex-orange outline-none transition cursor-pointer">
+                            <option value="" disabled selected>Select Subject...</option>
+                            <option>Membership Pricing</option>
+                            <option>Personal Training Inquiry</option>
+                            <option>Corporate Partnership</option>
+                            <option>App / Tech Support</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block font-body text-xs font-bold text-fitnex-gray mb-1 uppercase">Your Message</label>
+                        <textarea rows="4" required class="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 font-body text-fitnex-navy focus:border-fitnex-orange focus:ring-1 focus:ring-fitnex-orange outline-none transition resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-fitnex-navy text-white font-heading font-black py-4 rounded-xl hover:bg-fitnex-slate transition-colors shadow-md mt-2 text-lg">
+                        SEND MESSAGE
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-[#25D366] text-white">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8 fade-up">
+            <div class="flex items-center gap-6">
+                <i class="fa-brands fa-whatsapp text-6xl drop-shadow-md"></i>
+                <div>
+                    <h3 class="text-3xl font-heading font-black mb-1">PREFER TO TEXT?</h3>
+                    <p class="font-body font-medium opacity-90 text-lg">Hit us up on WhatsApp. We reply instantly during business hours.</p>
+                </div>
+            </div>
+            <a href="https://wa.me/8801711000000" target="_blank" class="bg-white text-[#25D366] px-10 py-4 rounded-full font-heading font-bold hover:bg-gray-100 transition shadow-lg shrink-0 flex items-center gap-2">
+                OPEN WHATSAPP <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="py-24 bg-fitnex-light border-b border-gray-200">
+        <div class="max-w-4xl mx-auto px-6 text-center fade-up">
+            <div class="w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+                <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h2 class="text-4xl font-heading font-black text-fitnex-navy mb-4">CORPORATE <span class="text-fitnex-orange">INQUIRIES</span></h2>
+            <p class="font-body text-fitnex-gray leading-relaxed mb-8 max-w-2xl mx-auto">
+                Are you looking to onboard your company for our Corporate Squad Plans? We work with many startups and agencies across Dhaka to provide customized employee wellness benefits.
+            </p>
+            <a href="mailto:b2b@fitnex.com.bd" class="inline-flex items-center gap-2 text-fitnex-navy font-heading font-bold border-b-2 border-fitnex-navy pb-1 hover:text-fitnex-orange hover:border-fitnex-orange transition-colors">
+                Email the B2B Team <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-3xl font-heading font-black text-fitnex-navy mb-12 text-center fade-up">VISIT <span class="text-fitnex-orange">FAQ</span></h2>
+            
+            <div class="space-y-4 fade-up">
+                <div class="border border-gray-200 rounded-2xl bg-fitnex-light shadow-sm">
+                    <button class="accordion-btn w-full px-6 py-5 flex justify-between items-center hover:text-fitnex-orange transition-colors focus:outline-none text-left">
+                        <span class="font-heading font-bold text-fitnex-navy">Do I need an appointment for a gym tour?</span>
+                        <i class="fa-solid fa-plus text-fitnex-orange transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-fitnex-gray pb-5 font-body text-sm leading-relaxed border-t border-gray-200 pt-4">
+                            No appointment is needed! Just walk into either our Mirpur or Uttara branch during operating hours, and our front desk team will happily give you a full facility tour.
+                        </p>
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-2xl bg-fitnex-light shadow-sm">
+                    <button class="accordion-btn w-full px-6 py-5 flex justify-between items-center hover:text-fitnex-orange transition-colors focus:outline-none text-left">
+                        <span class="font-heading font-bold text-fitnex-navy">Is parking available at the branches?</span>
+                        <i class="fa-solid fa-plus text-fitnex-orange transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-fitnex-gray pb-5 font-body text-sm leading-relaxed border-t border-gray-200 pt-4">
+                            Yes. The Mirpur HQ has dedicated basement parking in Fitnex Tower. The Uttara branch offers guarded street parking right outside the entrance.
+                        </p>
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-2xl bg-fitnex-light shadow-sm">
+                    <button class="accordion-btn w-full px-6 py-5 flex justify-between items-center hover:text-fitnex-orange transition-colors focus:outline-none text-left">
+                        <span class="font-heading font-bold text-fitnex-navy">What are the peak hours?</span>
+                        <i class="fa-solid fa-plus text-fitnex-orange transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-fitnex-gray pb-5 font-body text-sm leading-relaxed border-t border-gray-200 pt-4">
+                            Our busiest times are generally between 6:00 PM and 9:00 PM on weekdays. If you prefer a quieter workout, we highly recommend visiting between 10:00 AM and 3:00 PM.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-fitnex-navy text-white text-center">
+        <div class="max-w-4xl mx-auto px-6 fade-up">
+            <h2 class="text-3xl font-heading font-black mb-4">FITNEX APP SUPPORT</h2>
+            <p class="font-body text-fitnex-gray mb-8 max-w-lg mx-auto">Having trouble logging into the app or scanning your entry code? Update to the latest version below or message support.</p>
+            <div class="flex justify-center gap-4">
+                <a href="#" class="bg-gray-800 border border-gray-700 text-white px-6 py-3 rounded-xl font-heading font-bold text-sm flex items-center gap-2 hover:bg-gray-700 transition"><i class="fa-brands fa-apple text-xl"></i> iOS Update</a>
+                <a href="#" class="bg-gray-800 border border-gray-700 text-white px-6 py-3 rounded-xl font-heading font-bold text-sm flex items-center gap-2 hover:bg-gray-700 transition"><i class="fa-brands fa-google-play text-lg"></i> Android Update</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-fitnex-slate text-center text-white slant-top">
+        <div class="max-w-2xl mx-auto px-6 pt-12 fade-up">
+            <h2 class="text-4xl font-heading font-black mb-6">READY TO JOIN THE <span class="text-fitnex-orange">ARENA?</span></h2>
+            <p class="font-body text-fitnex-gray mb-8">Stop waiting for Monday. Sign up online and start your journey today.</p>
+            <a href="memberships.html" class="bg-fitnex-orange text-white font-heading px-10 py-4 rounded-full font-bold hover:bg-fitnex-orangeHover transition-all shadow-neon text-lg">
+                VIEW MEMBERSHIPS
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-fitnex-navy pt-20 pb-10 text-white border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="index.html" class="text-3xl font-heading font-black tracking-tight flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-bolt text-fitnex-orange"></i>
+                    FITNEX<span class="text-fitnex-orange">.</span>
+                </a>
+                <p class="text-fitnex-gray font-body text-sm leading-relaxed mb-6">
+                    Redefining fitness in Bangladesh with technology, community, and expert coaching. Stop guessing, start tracking.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-fitnex-slate flex items-center justify-center hover:bg-fitnex-orange transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-fitnex-slate flex items-center justify-center hover:bg-fitnex-orange transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-fitnex-slate flex items-center justify-center hover:bg-fitnex-orange transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-lg mb-6">QUICK LINKS</h4>
+                <ul class="space-y-3 font-body text-sm text-fitnex-gray">
+                    <li><a href="about.html" class="hover:text-fitnex-orange transition">About Arena</a></li>
+                    <li><a href="classes.html" class="hover:text-fitnex-orange transition">Group Classes</a></li>
+                    <li><a href="trainers.html" class="hover:text-fitnex-orange transition">Find a Coach</a></li>
+                    <li><a href="memberships.html" class="hover:text-fitnex-orange transition">Pricing Plans</a></li>
+                    <li><a href="tools.html" class="hover:text-fitnex-orange transition">Fitness Calculators</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-lg mb-6">OUR BRANCHES</h4>
+                <ul class="space-y-4 font-body text-sm text-fitnex-gray">
+                    <li>
+                        <strong class="text-white block mb-1">Mirpur 10 Branch</strong>
+                        Level 3, Fitnex Tower, Section 10<br>Dhaka 1216
+                    </li>
+                    <li>
+                        <strong class="text-white block mb-1">Uttara Branch</strong>
+                        Sector 11, Sonargaon Janapath<br>Dhaka 1230
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-lg mb-6">CONTACT US</h4>
+                <ul class="space-y-4 font-body text-sm text-fitnex-gray">
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-fitnex-orange"></i>
+                        <span>+880 1711 000000</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-fitnex-orange"></i>
+                        <span>hello@fitnex.com.bd</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-clock text-fitnex-orange mt-1"></i>
+                        <span>Sat - Thu: 6 AM - 11 PM<br>Fri: 8 AM - 10 PM</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="font-body text-xs text-fitnex-gray">&copy; 2026 FITNEX Arena Bangladesh. All rights reserved.</p>
+            <div class="flex gap-4 font-body text-xs text-fitnex-gray">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed bottom-6 right-6 bg-fitnex-navy text-white px-6 py-4 rounded-2xl font-heading font-bold z-[70] shadow-card flex items-center gap-3 border border-fitnex-slate">
+        <i class="fa-solid fa-paper-plane text-2xl text-fitnex-orange"></i>
+        <span>MESSAGE SENT! WE'LL BE IN TOUCH.</span>
+    </div>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                setTimeout(() => preloader.style.display = 'none', 500);
+            }, 800);
+        });
+
+        // Sticky Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-fitnex-navy', 'shadow-lg');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('bg-fitnex-navy', 'shadow-lg');
+                navbar.classList.add('bg-transparent', 'py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            const icon = mobileBtn.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')){
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // Fade-Up Animations
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => scrollObserver.observe(el));
+
+        // Location Data & Toggle Logic
+        const locationData = {
+            mirpur: {
+                title: "MIRPUR HEADQUARTERS",
+                address: "Level 3, Fitnex Tower, Section 10, Mirpur, Dhaka 1216",
+                phone: "+880 1711 000000",
+                email: "mirpur@fitnex.com.bd",
+                mapImg: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800"
+            },
+            uttara: {
+                title: "UTTARA SECTOR 11",
+                address: "Sector 11, Sonargaon Janapath Road, Uttara, Dhaka 1230",
+                phone: "+880 1722 000000",
+                email: "uttara@fitnex.com.bd",
+                mapImg: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=800"
+            }
+        };
+
+        function renderLocation(key) {
+            const data = locationData[key];
+            const html = `
+                <div class="grid md:grid-cols-2 gap-12 items-center animate-[fadeIn_0.5s_ease-out]">
+                    <div class="bg-white p-10 rounded-3xl shadow-card border border-gray-100">
+                        <div class="inline-flex items-center gap-2 bg-fitnex-orange/10 text-fitnex-orange px-3 py-1 rounded-full text-[10px] font-heading font-bold tracking-widest mb-6">
+                            <i class="fa-solid fa-location-dot"></i> FACILITY INFO
+                        </div>
+                        <h3 class="text-3xl font-heading font-black text-fitnex-navy mb-6">${data.title}</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex gap-4 items-start">
+                                <i class="fa-solid fa-map-pin text-fitnex-orange text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-heading font-bold text-sm text-fitnex-navy mb-1 uppercase tracking-wide">Address</h4>
+                                    <p class="font-body text-fitnex-gray text-sm">${data.address}</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <i class="fa-solid fa-clock text-fitnex-orange text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-heading font-bold text-sm text-fitnex-navy mb-1 uppercase tracking-wide">Hours</h4>
+                                    <p class="font-body text-fitnex-gray text-sm">Sat-Thu: 6 AM - 11 PM<br>Fri: 8 AM - 10 PM</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <i class="fa-solid fa-address-book text-fitnex-orange text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-heading font-bold text-sm text-fitnex-navy mb-1 uppercase tracking-wide">Direct Contact</h4>
+                                    <p class="font-body text-fitnex-gray text-sm">${data.phone}<br>${data.email}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative h-64 md:h-[400px] rounded-3xl overflow-hidden shadow-neon border-4 border-white">
+                        <img src="${data.mapImg}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-fitnex-navy/20"></div>
+                        <div class="absolute bottom-6 left-6 bg-white px-6 py-2 rounded-xl shadow-md font-heading font-bold text-fitnex-navy text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot text-fitnex-orange"></i> VIEW ON MAPS
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('location-content').innerHTML = html;
+        }
+
+        function switchLocation(key) {
+            document.querySelectorAll('.branch-tab').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('text-fitnex-gray');
+            });
+            const activeBtn = document.getElementById(`btn-${key}`);
+            activeBtn.classList.remove('text-fitnex-gray');
+            activeBtn.classList.add('active');
+            
+            renderLocation(key);
+        }
+
+        // Initialize Location
+        document.addEventListener('DOMContentLoaded', () => {
+            renderLocation('mirpur');
+        });
+
+        // Form Submission Logic
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = this;
+            const loader = document.getElementById('form-loader');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            
+            loader.classList.remove('hidden');
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                form.reset();
+                submitBtn.disabled = false;
+                
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 4000);
+                
+            }, 1500);
+        });
+
+        // FAQ Accordion Logic
+        const accordionBtns = document.querySelectorAll('.accordion-btn');
+        accordionBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                accordionBtns.forEach(otherBtn => {
+                    if (otherBtn !== btn) {
+                        otherBtn.nextElementSibling.classList.remove('open');
+                        otherBtn.querySelector('i').classList.remove('fa-minus');
+                        otherBtn.querySelector('i').classList.add('fa-plus');
+                    }
+                });
+
+                content.classList.toggle('open');
+                if (content.classList.contains('open')) {
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus');
+                } else {
+                    icon.classList.remove('fa-minus');
+                    icon.classList.add('fa-plus');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
